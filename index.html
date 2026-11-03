@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ciróka Próba v4.1</title>
+<style>
+:root{
+  --bg:#14080e;--p1:#220e18;--p2:#321525;--gold:#f3c458;--cream:#fdf4e3;--mut:#a89080;
+  --bad:#ff473a;--ok:#4cd964;--panel:#1c1017;--border:#4d2b3d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;margin:0}
+button{font:inherit;cursor:pointer}
+.drape{height:46px;background:repeating-linear-gradient(90deg,#6b1220 0 40px,#85182a 40px 80px);border-bottom:4px solid var(--gold);box-shadow:0 6px 18px #000a}
+.btn{background:var(--gold);color:#241004;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:1.05rem;box-shadow:0 4px 0 #99741c;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #99741c}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.big{font-size:1.35rem;padding:16px 28px}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--gold);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:.9rem;border-radius:8px}
+input[type=text],input[type=number]{background:var(--p1);color:var(--cream);border:2px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000e;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+
+/* Landing */
+.center{max-width:480px;margin:0 auto;padding:26px 20px 40px;text-align:center}
+.center h1{font-size:2.6rem;color:var(--gold);margin:16px 0 6px}
+.kicker{color:var(--mut);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.lead{color:var(--mut);line-height:1.5}
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.note{font-size:.82rem;color:var(--mut);margin-top:18px;line-height:1.4}
+.teambtn{display:flex;justify-content:space-between;align-items:center;background:var(--p1);border:3px solid var(--tc);color:var(--cream);border-radius:14px;padding:14px 18px;font-size:1.15rem;font-weight:700}
+.teambtn span{font-weight:400;color:var(--mut);font-size:.9rem}
+
+/* Host Lobby */
+.hl{padding:24px 34px;max-width:1440px;margin:0 auto}
+.hl-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;border-bottom:2px solid var(--border);padding-bottom:16px}
+.hl-header h1{font-size:3.2rem;color:var(--gold)}
+.hl-controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--p1);padding:14px 20px;border-radius:14px;border:1px solid var(--border);margin-bottom:24px}
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--p1);border-top:10px solid var(--tc);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;position:relative;transition:opacity .3s}
+.tcard.disabled{opacity:.4;filter:grayscale(.7)}
+.tcard-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tcard-name{background:transparent;border:1px dashed #ffffff44;color:var(--tc);font-size:1.4rem;font-weight:700;font-family:Georgia,serif;padding:4px 8px;border-radius:6px;width:100%}
+.tcard-name:focus{border-color:var(--gold);background:#0004}
+.tcard-toggle{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--mut);cursor:pointer;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:50px}
+.chip{background:var(--p2);padding:5px 10px;border-radius:16px;font-size:.95rem}
+.tcard-act{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #ffffff1a}
+.tcard-score{font-family:Georgia,serif;font-size:1.4rem;color:var(--gold);font-weight:700}
+
+/* Host Game Screen */
+.hg{padding:16px 24px;min-height:100vh;display:flex;flex-direction:column;gap:16px}
+.hgh{display:flex;align-items:center;justify-content:space-between}
+.hgt{font-family:Georgia,serif;font-size:1.8rem;color:var(--gold)}
+.hclock{font-family:Georgia,serif;font-size:4.4rem;line-height:1}
+.hteams{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tc{background:var(--p1);border-top:10px solid var(--tc);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.tc.idle{opacity:.3}
+.tc h2{color:var(--tc);font-size:1.8rem}
+.hmood{height:30px;background:#0006;border-radius:18px;overflow:hidden;border:2px solid #0008}
+.hmood i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c0392b,#f2c14e,#5ad27a);background-size:var(--bs,100%) 100%;transition:width .3s}
+.hst{display:flex;gap:20px;font-size:1.4rem;font-weight:700}
+.hst .ok{color:var(--ok)}.hst .bad{color:var(--bad)}
+.hev{min-height:2.4em;color:var(--gold);font-weight:700}
+.hlog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:1rem}
+.hlog li{padding:6px 10px;border-radius:8px;background:#0004}
+.hlog .ok{color:var(--ok)}.hlog .bad{color:var(--bad)}.hlog .ev{color:var(--gold)}
+.hbanner{position:fixed;left:0;right:0;top:42%;transform:translateY(-50%) scale(.9);text-align:center;padding:26px;background:#000f;border-top:6px solid var(--bc,#fff);border-bottom:6px solid var(--bc,#fff);opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.hbanner.on{opacity:1;transform:translateY(-50%) scale(1)}
+.hbanner b{display:block;font-family:Georgia,serif;font-size:3.4rem;color:var(--bc,#fff)}
+.hbanner small{font-size:1.4rem;color:var(--cream)}
+.hcount{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15rem;color:var(--gold);z-index:60}
+
+/* Phone Layout */
+.pg{height:100dvh;display:flex;flex-direction:column;background:var(--bg);border-top:8px solid var(--tc);position:relative;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 2px;font-weight:700}
+.ph .pt{color:var(--tc);font-size:1.05rem}
+.ph .ptime{font-family:Georgia,serif;font-size:1.35rem;color:var(--gold)}
+.moodw{margin:4px 14px 0;height:12px;background:#0008;border-radius:6px;overflow:hidden}
+.moodb{height:100%;width:100%;background:linear-gradient(90deg,#c0392b,#f2c14e,#5ad27a);background-size:var(--bs,100%) 100%;transition:width .3s}
+.pinstr{padding:8px 12px 0;display:flex;flex-direction:column;gap:8px;min-height:136px}
+.ic{background:var(--p2);border-radius:12px;padding:10px 14px;border-left:6px solid var(--gold);box-shadow:0 4px 12px #0006;position:relative}
+.ic.coop{border-left-color:#38ef7d;background:#182e22}
+.it{font-size:1.35rem;font-weight:700;line-height:1.2}
+.itag{color:var(--gold);font-size:.85rem;margin-top:4px;font-weight:600}
+.ibar{height:6px;background:#0008;border-radius:3px;margin-top:8px;overflow:hidden}
+.ibar i{display:block;height:100%;width:100%;background:var(--ok)}
+.ibar.low i{background:var(--bad)}
+.inone{color:var(--mut);text-align:center;padding:26px 12px;font-size:.95rem;font-style:italic}
+
+/* Physical Theatrical Panels */
+.ctrls{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;padding:10px 12px 14px;overflow-y:auto}
+.ctl{background:linear-gradient(145deg,#24141e,#1a0b14);border:2px solid #542b40;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;position:relative;box-shadow:inset 0 1px 1px #ffffff22,0 4px 10px #0008}
+.ctl.frozen{opacity:.35;pointer-events:none;filter:grayscale(1)}
+.ctl .fz{display:none;position:absolute;top:6px;right:8px;font-size:.8rem}
+.ctl.frozen .fz{display:block}
+.ctl-title{font-weight:800;text-align:center;font-size:.92rem;color:var(--cream);letter-spacing:.02em}
+
+/* 1. Rocker Switch (Piros = Zárt/OFF, Zöld = Nyitott/ON) */
+.rocker-box{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rocker-plate{width:70px;height:95px;background:linear-gradient(180deg,#3a2530,#1e1218);border:2px solid #5d3d4f;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px #000a}
+.screw{position:absolute;width:5px;height:5px;border-radius:50%;background:#8f7b87;border:1px solid #4a3c45}
+.screw.tl{top:3px;left:3px}.screw.tr{top:3px;right:3px}.screw.bl{bottom:3px;left:3px}.screw.br{bottom:3px;right:3px}
+.rocker-switch{width:42px;height:68px;background:#11080d;border-radius:4px;position:relative;cursor:pointer;border:2px solid #000;display:flex;flex-direction:column}
+.rocker-top{height:50%;background:linear-gradient(180deg,#444,#222);border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;color:#ff473a;font-size:.65rem;font-weight:900}
+.rocker-bot{height:50%;background:linear-gradient(180deg,#222,#111);border-radius:0 0 3px 3px;display:flex;align-items:center;justify-content:center;color:#27ae60;font-size:.65rem;font-weight:900}
+.rocker-switch.on .rocker-top{background:linear-gradient(180deg,#222,#111)}
+.rocker-switch.on .rocker-bot{background:linear-gradient(180deg,#27ae60,#1e824c);color:#fff;box-shadow:inset 0 0 8px #0f0}
+.rocker-switch:not(.on) .rocker-top{background:linear-gradient(180deg,#e74c3c,#c0392b);color:#fff;box-shadow:inset 0 0 8px #f00}
+
+/* 2. Nagy Piros Kar */
+.lever-box{width:80px;height:105px;background:repeating-linear-gradient(45deg,#24141e 0 8px,#b8860b 8px 16px);border:3px solid #221;border-radius:10px;padding:4px;display:flex;align-items:center;justify-content:center}
+.lever-track{width:36px;height:95px;background:#0d0509;border-radius:6px;border:2px solid #000;position:relative;cursor:pointer}
+.lever-slot{position:absolute;left:50%;top:10px;bottom:10px;width:8px;transform:translateX(-50%);background:#000;border-radius:4px}
+.lever-handle{position:absolute;left:50%;width:50px;height:34px;transform:translateX(-50%);background:radial-gradient(circle,#ff4d4d,#990000);border:3px solid #4a0000;border-radius:6px;box-shadow:0 4px 10px #000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:900;transition:top .15s cubic-bezier(.2,0,.2,1)}
+.lever-track.up .lever-handle{top:4px;background:radial-gradient(circle,#2ecc71,#1e824c);border-color:#0e4422}
+.lever-track.down .lever-handle{top:56px}
+
+/* 3. Stúdió Fader (Hangcsúszka) */
+.fader-box{width:75px;height:115px;display:flex;align-items:center;justify-content:center;position:relative}
+.fader-scale{position:absolute;left:6px;height:90px;display:flex;flex-direction:column;justify-content:space-between;font-size:.65rem;color:var(--mut);font-family:monospace}
+.fader-track{width:22px;height:96px;background:#090407;border-radius:4px;border:2px solid #3d2030;position:relative;margin-left:16px;cursor:pointer}
+.fader-groove{position:absolute;left:50%;top:6px;bottom:6px;width:4px;transform:translateX(-50%);background:#000}
+.fader-knob{position:absolute;left:50%;transform:translateX(-50%);width:42px;height:22px;background:linear-gradient(180deg,#888,#333);border:2px solid #111;border-radius:3px;box-shadow:0 3px 6px #000;cursor:grab}
+.fader-knob::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:2px;background:#fff}
+
+/* 4. Nyomva tartásos felület (Hold Pad) */
+.hold-box{position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center}
+.hold-svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.hold-circle-bg{fill:none;stroke:#3a1d2d;stroke-width:6}
+.hold-circle-bar{fill:none;stroke:var(--gold);stroke-width:6;stroke-dasharray:251;stroke-dashoffset:251;transition:stroke-dashoffset .05s linear}
+.hold-btn{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#5a2b42,#2a111e);border:3px solid #824363;color:var(--cream);font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.hold-btn:active{transform:scale(.95)}
+
+/* 5. Mini billenőkapcsoló sor */
+.minisw-box{display:flex;gap:8px;background:#0d0509;padding:10px 14px;border-radius:8px;border:2px solid #4a293b}
+.msw{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.msw-led{width:7px;height:7px;border-radius:50%;background:#400;border:1px solid #000}
+.msw.on .msw-led{background:#0f0;box-shadow:0 0 6px #0f0}
+.msw-lever{width:16px;height:34px;background:linear-gradient(180deg,#777,#222);border-radius:2px;position:relative;border:1px solid #000}
+.msw-lever::after{content:'';position:absolute;left:0;right:0;height:16px;background:linear-gradient(180deg,#aaa,#555);border-radius:2px}
+.msw:not(.on) .msw-lever::after{bottom:0}
+.msw.on .msw-lever::after{top:0;background:var(--gold)}
+
+/* 6. Biztonsági kulcs */
+.key-box{width:80px;height:95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.key-plate{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#3a2230,#150910);border:3px solid #b3883b;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.key-hole{width:6px;height:28px;background:#000;border-radius:3px}
+.key-bow{position:absolute;width:40px;height:18px;background:linear-gradient(90deg,#ffd700,#b8860b);border:2px solid #5a4208;border-radius:6px;transition:transform .2s;box-shadow:0 3px 6px #000}
+.key-plate.turned .key-bow{transform:rotate(90deg)}
+
+/* 7. Potméter (Drag támogatással) */
+.pot-box{display:flex;flex-direction:column;align-items:center;cursor:ns-resize}
+.pot-dial-wrap{position:relative;width:86px;height:86px;display:flex;align-items:center;justify-content:center}
+.pot-dial{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#4a2a3b,#1f1019);border:4px solid #b3883b;box-shadow:0 4px 10px #000c;position:relative;touch-action:none}
+.pot-dial::after{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:4px;height:16px;background:var(--gold);border-radius:2px}
+.pot-val{font-family:Georgia,serif;font-size:1.15rem;color:var(--gold);font-weight:700;margin-top:2px}
+
+.keypad-box{width:100%;max-width:180px;display:flex;flex-direction:column;gap:4px}
+.keypad-disp{background:#000;color:#33ff66;font-family:monospace;font-size:1.25rem;text-align:center;padding:3px 6px;border-radius:6px;border:1px solid #224422;letter-spacing:.2em;min-height:30px}
+.keypad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.kbtn{background:linear-gradient(180deg,#38222e,#22131b);color:var(--cream);border:1px solid #5a3a4c;border-radius:5px;padding:6px 0;font-size:1rem;font-weight:700}
+.kbtn:active{background:#5a3a4c}
+.kbtn.action{background:var(--gold);color:#241004;font-size:.8rem}
+
+.push-box{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.push-btn{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#ff6b57,#b82614);border:6px solid #4a1f28;box-shadow:0 5px 0 #240a0f,0 8px 16px #000c;color:#fff;font-weight:900;font-size:1rem;cursor:pointer}
+.push-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #240a0f}
+
+/* Kiemelt Rázás Felugróablak (Shake Popup Modal) */
+.shake-popup{position:fixed;inset:0;background:#000e;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+.shake-popup.on{display:flex}
+.shake-card{background:var(--p1);border:4px solid var(--gold);border-radius:20px;padding:28px 24px;max-width:340px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 0 30px #f3c45855}
+.shake-icon{font-size:4rem;animation:popshake .4s infinite}
+@keyframes popshake{0%{transform:rotate(0deg)}25%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}75%{transform:rotate(10deg)}100%{transform:rotate(0deg)}}
+.shake-card h2{color:var(--gold);font-size:1.9rem;margin:0}
+
+.modal{position:fixed;inset:0;background:#000d;z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal-box{background:var(--p1);border:3px solid var(--gold);border-radius:18px;max-width:850px;width:100%;padding:26px 30px;max-height:90vh;overflow-y:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<!-- Rázás Popup Modal -->
+<div class="shake-popup" id="shake_popup">
+  <div class="shake-card">
+    <div class="shake-icon">📳</div>
+    <h2>RÁZD A TELEFONT!</h2>
+    <p id="shake_msg" style="font-size:1.15rem;color:var(--cream);margin:0;line-height:1.4">Rázd meg határozottan a telefont!</p>
+    <button class="btn sm ghost" id="shake_fallback_btn" style="margin-top:10px">Kiváltás (ha nem érzékeli)</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CIRÓKA PRÓBA v4.1 – Firebase Realtime Database
+   ============================================================ */
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCNiwoOWxmq3YClU8tzFQhlSB2-0O157Ws",
+  authDomain: "cirokadreamteam.firebaseapp.com",
+  databaseURL: "https://cirokadreamteam-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "cirokadreamteam",
+  storageBucket: "cirokadreamteam.firebasestorage.app",
+  messagingSenderId: "606390947950",
+  appId: "1:606390947950:web:d68c29ba0491327b3f567f",
+  measurementId: "G-V5MEBJRMX6"
+};
+
+const CFG = {
+  dur: 180,
+  mood0: 100,
+  expirePenalty: 12,
+  wrongPenalty: 5,
+  strayPenalty: 3,
+  okBonus: 7,
+  ttl0: 16000, ttlMin: 8000, ttlStep: 1200,
+  spawn0: 5500, spawnMin: 1800, spawnStep: 450,
+  levelSec: 25
+};
+
+const TEAM_PALETTE = [
+  { id: 'red',    def: 'Piros Függöny',       c: '#e5533d' },
+  { id: 'blue',   def: 'Kék Paraván',         c: '#4a8cf0' },
+  { id: 'green',  def: 'Zöld Súgólyuk',       c: '#3fb765' },
+  { id: 'yellow', def: 'Sárga Zsinórpadlás',  c: '#f1c40f' },
+  { id: 'purple', def: 'Lila Kelléktár',      c: '#9b59b6' },
+  { id: 'white',  def: 'Fehér Színpadfény',   c: '#e0e6ed' }
+];
+
+const CIRÓKA_ROLES = [
+  { n: 'Báb- és jelmezkészítő', i: '🧵' },
+  { n: 'Báb- és díszletkészítő', i: '🪵' },
+  { n: 'Szervező',               i: '🗂️' },
+  { n: 'Művészeti titkár',      i: '✒️' },
+  { n: 'Igazgató',              i: '☕' },
+  { n: 'Művészeti vezető',      i: '🎭' },
+  { n: 'Hangosító',             i: '🎧' },
+  { n: 'Világosító',            i: '💡' },
+  { n: 'Műszakivezető',         i: '🔧' },
+  { n: 'Díszítő-kellékes',      i: '🪑' },
+  { n: 'Bábszínész',            i: '🎪' },
+  { n: 'Takarító',              i: '🧹' },
+  { n: 'Ügyelő',                i: '⏱️' },
+  { n: 'Marketing',             i: '📣' },
+  { n: 'Közönségszervező',      i: '🎟️' },
+  { n: 'Pénztáros',             i: '🪙' },
+  { n: 'Rendező',               i: '🎬' },
+  { n: 'Koreográfus',           i: '🩰' },
+  { n: 'Rendezőasszisztens',    i: '📋' },
+  { n: 'Dramaturg',             i: '📖' },
+  { n: 'Zeneszerző',            i: '🎹' },
+  { n: 'Tervező',               i: '📐' }
+];
+
+/* Színházi vezérlők (Zöld = Nyitás/ON, Piros = Zárás/OFF) */
+const THEATER_CONTROLS = [
+  { k: 'fejfeny', t: 'rocker', l: 'Kék fejfény', on: 'Kapcsold fel a kék fejfényt (Zöld)!', off: 'Kapcsold le a kék fejfényt (Piros)!' },
+  { k: 'nezoter', t: 'rocker', l: 'Nézőtéri ajtó', on: 'Tárd ki a nézőtéri ajtót (Zöld)!', off: 'Zárd be a nézőtéri ajtót (Piros)!' },
+  { k: 'futofeny', t: 'rocker', l: 'Színpadi futófény', on: 'Kapcsold be a futófényt (Zöld)!', off: 'Kapcsold le a futófényt (Piros)!' },
+  { k: 'sugoablak', t: 'rocker', l: 'Súgóablak', on: 'Nyisd ki a súgóablakot (Zöld)!', off: 'Csukd be a súgóablakot (Piros)!' },
+
+  { k: 'veszkar', t: 'lever', l: 'Vész-függöny kar', on: 'Húzd fel a vész-függöny kart (Zöld)!', off: 'Engedd le a vész-függöny kart (Piros)!' },
+  { k: 'aram', t: 'lever', l: 'Főkapcsoló kar', on: 'Tedd áram alá a színpadot (Zöld fel)!', off: 'Áramtalaníts a karral (Piros le)!' },
+
+  { k: 'feny_dimmer', t: 'fader', l: 'Fényerő-szabályzó', x: 'Állítsd a színpadi fényerőt erre: {n}!' },
+  { k: 'zene_fader', t: 'fader', l: 'Zenepult hangerő', x: 'Húzd a zenepult faderét erre: {n}!' },
+  { k: 'fuggony_fader', t: 'fader', l: 'Főfüggöny sebesség', x: 'Főfüggöny fader legyen: {n}!' },
+
+  { k: 'ragasztas', t: 'hold', l: 'Ragasztott díszlet', x: 'Tartsd az ujjad a ragasztott díszleten 3 másodpercig!' },
+  { k: 'bablazas', t: 'hold', l: 'Óriásbáb emelés', x: 'Tartsd kitámasztva az óriásbábot 3 másodpercig!' },
+
+  { k: 'reflektor_sor', t: 'minisw', l: 'Fejgép kapcsolók (1-2-3)', x: 'Kapcsold át a {which}. fejgépet!' },
+  { k: 'diszlet_zar', t: 'minisw', l: 'Paravánzárak (A-B-C)', x: 'Fordítsd át a {which}. paravánzárat!' },
+
+  { k: 'fotar_kulcs', t: 'key', l: 'Kelléktár kulcsa', on: 'Fordítsd el a kulcsot: NYITVA!', off: 'Zárd be a kelléktárat a kulccsal!' },
+
+  { k: 'kod', t: 'pot', l: 'Ködgép fokozat', x: 'Állítsd a ködgépet erre a fokozatra: {n}!' },
+  { k: 'futes', t: 'pot', l: 'Nézőtéri fűtés', x: 'Nézőtéri fűtés potmétere legyen: {n}!' },
+
+  { k: 'musor', t: 'code', l: 'Műsorfüzet kód', len: 4, x: 'Üsd be a műsorfüzet kódját: {code}' },
+  { k: 'kellek', t: 'code', l: 'Kellékszám', len: 3, x: 'Regisztráld a kellékszámot: {code}' },
+
+  { k: 'palacsinta', t: 'button', l: 'Palacsintasütő', n: 3, x: 'Csapd le háromszor Vitéz László palacsintasütőjét!' },
+  { k: 'taps', t: 'button', l: 'Tapsgép', n: 3, x: 'Adj 3 tapsot a hangpulton!' },
+  { k: 'kave', t: 'button', l: 'Igazgatói kávé', x: 'Főzz le egy gyors kávét az igazgatónak!' },
+
+  { k: 'muho_raza', t: 'shake', l: 'Műhó-szóró doboz', x: 'Rázd a telefont: Szórj műhavat a színpadra!' },
+  { k: 'por_raza', t: 'shake', l: 'Paraván-tisztító', x: 'Rázd meg a telefont: Verd ki a port a kárpitból!' }
+];
+
+const REV = {
+  win: ['A kritikus szerint a bábok életre keltek, a rendező elégedett.',
+        'Óriási siker! Állótaps, még az ügyelő is megkönnyebbülten sóhajtott.',
+        'A premier megmentve! A társulat profin kezelte a káoszt.'],
+  mid: ['A függöny leesett, de a ködgép legalább eltakarta a bakikat.',
+        'A közönség élvezte, bár néha nem tudták, mi a darab része és mi a baki.'],
+  low: ['A próba félbeszakadt: a súgó elveszett, a díszlet bedőlt.',
+        'A rendező feladta és hazament. Holnap újrakezdjük.']
+};
+
+/* ---------- AUTENTIKUS HANGOK (Web Audio API) ---------- */
+const Sound = {
+  ctx: null,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+  },
+  // Valódi mechanikus kapcsoló-kattanás (szűrt zajimpulzus + tompa akusztikus kattanás)
+  switchClick() {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const bSize = Math.floor(this.ctx.sampleRate * 0.025);
+    const buf = this.ctx.createBuffer(1, bSize, this.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bSize * 0.25));
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(2400, t); f.Q.setValueAtTime(3.5, t);
+    const g = this.ctx.createGain(); g.gain.setValueAtTime(0.35, t); g.gain.linearRampToValueAtTime(0.001, t + 0.025);
+    src.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    src.start(t);
+    // Tompa mechanikus pukkanás
+    const o = this.ctx.createOscillator(), og = this.ctx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(35, t + 0.03);
+    og.gain.setValueAtTime(0.4, t); og.gain.linearRampToValueAtTime(0.001, t + 0.03);
+    o.connect(og); og.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.03);
+  },
+  // Potméter tekerési kattanás (finom racsni / kilincsműves ugrás)
+  potTick() {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(1800, t); o.frequency.exponentialRampToValueAtTime(400, t + 0.015);
+    g.gain.setValueAtTime(0.2, t); g.gain.linearRampToValueAtTime(0.001, t + 0.015);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.015);
+  },
+  // Nehéz kar rántási hang
+  leverClunk() {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(25, t + 0.14);
+    g.gain.setValueAtTime(0.45, t); g.gain.linearRampToValueAtTime(0.001, t + 0.14);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.14);
+  },
+  // Kulcs zárhang
+  keyTurn() {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(950, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.06);
+    g.gain.setValueAtTime(0.25, t); g.gain.linearRampToValueAtTime(0.001, t + 0.06);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.06);
+  },
+  ok() {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(523.25, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.15);
+    g.gain.setValueAtTime(0.18, t); g.gain.linearRampToValueAtTime(0, t + 0.22);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.22);
+  },
+  bad() {
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.linearRampToValueAtTime(60, t + 0.22);
+    g.gain.setValueAtTime(0.22, t); g.gain.linearRampToValueAtTime(0, t + 0.25);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.25);
+  },
+  chime(i = 0) {
+    this.init(); if (!this.ctx) return;
+    const f = [523.25, 659.25, 783.99][i % 3];
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 1.2);
+  }
+};
+window.addEventListener('pointerdown', () => Sound.init(), { once: true });
+
+/* ---------- Segédek ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const app = $('#app');
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2500); }
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Nem tölthető be: ' + src)); document.head.appendChild(s); }); }
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+/* ---------- Adatbázis-réteg ---------- */
+let DB = null;
+const USE_FB = !!(FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL);
+
+function makeFirebaseDB() {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const fdb = firebase.database();
+  let off = 0;
+  fdb.ref('.info/serverTimeOffset').on('value', s => { off = s.val() || 0; });
+  const R = p => (p ? fdb.ref(p) : fdb.ref());
+  return {
+    now: () => Date.now() + off,
+    set: (p, v) => R(p).set(v),
+    update: (p, v) => R(p).update(v),
+    remove: p => R(p).remove(),
+    push: (p, v) => R(p).push(v),
+    get: p => R(p).once('value').then(s => s.val()),
+    on: (p, cb) => { const r = R(p); const h = r.on('value', s => cb(s.val())); return () => r.off('value', h); },
+    onAdd: (p, cb) => { const r = R(p); const h = r.on('child_added', s => cb(s.key, s.val())); return () => r.off('child_added', h); }
+  };
+}
+
+function makeLocalDB() {
+  const ch = new BroadcastChannel('ciroka-proba-v41');
+  let tree = {};
+  const subs = [];
+  const P = p => p.split('/').filter(Boolean);
+  const rel = (a, b) => { const n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) if (a[i] !== b[i]) return false; return true; };
+  const cl = v => (v === undefined || v === null ? null : JSON.parse(JSON.stringify(v)));
+  const getAt = p => { let n = tree; for (const k of P(p)) { if (n == null || typeof n !== 'object') return null; n = n[k]; } return n === undefined ? null : n; };
+  const setAt = (p, v) => {
+    const ks = P(p);
+    if (!ks.length) { tree = cl(v) || {}; return; }
+    let n = tree;
+    for (let i = 0; i < ks.length - 1; i++) { if (n[ks[i]] == null || typeof n[ks[i]] !== 'object') n[ks[i]] = {}; n = n[ks[i]]; }
+    const k = ks[ks.length - 1];
+    if (v == null) delete n[k]; else n[k] = cl(v);
+  };
+  const fire = p => { const pp = P(p); subs.filter(s => s.type === 'v' && rel(s.p, pp)).forEach(s => s.cb(cl(getAt(s.path)))); };
+  function apply(op, remote) {
+    if (op.o === 'set') { setAt(op.p, op.v); fire(op.p); }
+    else if (op.o === 'upd') { for (const k in op.v) setAt(op.p + '/' + k, op.v[k]); fire(op.p); }
+    else if (op.o === 'push') {
+      setAt(op.p + '/' + op.k, op.v);
+      subs.filter(s => s.type === 'a' && s.path === op.p).forEach(s => s.cb(op.k, cl(op.v)));
+      fire(op.p + '/' + op.k);
+    }
+    if (!remote) ch.postMessage(op);
+  }
+  ch.onmessage = e => {
+    const m = e.data;
+    if (m.o === 'hello') ch.postMessage({ o: 'snap', tree });
+    else if (m.o === 'snap') {
+      if (Object.keys(tree).length === 0 && Object.keys(m.tree).length) {
+        tree = cl(m.tree);
+        subs.forEach(s => { if (s.type === 'v') s.cb(cl(getAt(s.path))); });
+      }
+    } else apply(m, true);
+  };
+  ch.postMessage({ o: 'hello' });
+  const unsub = s => () => { const i = subs.indexOf(s); if (i >= 0) subs.splice(i, 1); };
+  return {
+    now: () => Date.now(),
+    set: (p, v) => { apply({ o: 'set', p, v: cl(v) }); return Promise.resolve(); },
+    update: (p, v) => { apply({ o: 'upd', p, v: cl(v) }); return Promise.resolve(); },
+    remove: p => { apply({ o: 'set', p, v: null }); return Promise.resolve(); },
+    push: (p, v) => { const k = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); apply({ o: 'push', p, k, v: cl(v) }); return Promise.resolve(); },
+    get: p => Promise.resolve(cl(getAt(p))),
+    on: (p, cb) => { const s = { type: 'v', p: P(p), path: p, cb }; subs.push(s); setTimeout(() => cb(cl(getAt(p))), 0); return unsub(s); },
+    onAdd: (p, cb) => {
+      const s = { type: 'a', path: p, cb }; subs.push(s);
+      const cur = getAt(p);
+      if (cur) Object.keys(cur).forEach(k => setTimeout(() => cb(k, cl(cur[k])), 0));
+      return unsub(s);
+    }
+  };
+}
+
+async function initDB() {
+  if (USE_FB) {
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+    DB = makeFirebaseDB();
+  } else {
+    DB = makeLocalDB();
+  }
+}
+
+/* ============================================================
+   BEJÁRÓ
+   ============================================================ */
+function showLanding() {
+  app.innerHTML = `
+  <div class="drape"></div>
+  <div class="center">
+    <div class="kicker">Ciróka Bábszínház</div>
+    <h1>Ciróka Próba v4.1</h1>
+    <p class="lead">Karácsony előtti utolsó főpróba: a paraván mögött teljes a káosz. Segítsetek egymásnak és mentsétek meg a bemutatót!</p>
+    <div class="stack">
+      <button class="btn big" id="bhost">📽️ Házigazda (Kivetítő / Laptop)</button>
+      <button class="btn big ghost" id="bjoin">📱 Csatlakozás telefonnal</button>
+    </div>
+    ${USE_FB ? '' : '<p class="note">⚠️ Helyi teszt mód: A Firebase nincs beállítva, az azonos böngészőből nyitott fülek látják egymást.</p>'}
+  </div>`;
+  $('#bhost').onclick = hostCreate;
+  $('#bjoin').onclick = () => showJoin('');
+}
+
+/* ============================================================
+   HÁZIGAZDA (HOST)
+   ============================================================ */
+let H = null;
+function newCode() { const L = 'ABCDEFGHJKLMNPRSTUVXZ'; return Array.from({ length: 4 }, () => L[rnd(0, L.length - 1)]).join(''); }
+
+async function hostCreate() {
+  const btn = $('#bhost');
+  if (btn) { btn.disabled = true; btn.textContent = "Kapcsolódás a Firebase-hez..."; }
+
+  try {
+    // Időtúllépés elleni védelem (ha nincs net vagy rossz a Firebase URL)
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("Nem érhető el a Firebase adatbázis! Ellenőrizd a Realtime Database-t és az internetkapcsolatot.")), 4000));
+
+    let code;
+    for (let i = 0; i < 10; i++) {
+      code = newCode();
+      const check = await Promise.race([DB.get(`rooms/${code}/meta`), timeout]);
+      if (!check) break;
+    }
+
+    const teamsObj = {};
+    TEAM_PALETTE.forEach((tp, i) => {
+      teamsObj[i] = { name: tp.def, color: tp.c, enabled: true, status: 'lobby', mood: 100, done: 0, fails: 0, score: null };
+    });
+
+    H = {
+      code,
+      players: {},
+      teams: teamsObj,
+      meta: { phase: 'lobby', durMin: 3, durSec: 0, easy: false },
+      G: { teams: {} },
+      unsubs: [],
+      loop: null
+    };
+
+    await Promise.race([DB.set(`rooms/${code}`, { meta: H.meta, teams: H.teams }), timeout]);
+    H.unsubs.push(DB.on(`rooms/${code}/players`, v => { H.players = v || {}; renderLobbyTeams(); }));
+    H.unsubs.push(DB.on(`rooms/${code}/teams`, v => { if (v) H.teams = v; renderLobbyTeams(); }));
+    buildHostLobby();
+
+  } catch (err) {
+    console.error("Firebase indítási hiba:", err);
+    alert("Hiba történt a szoba létrehozásakor:\n" + err.message + "\n\nEllenőrizd a Firebase konzolban, hogy létezik-e a Realtime Database és a Rules fülön engedélyezve van-e a read/write!");
+    if (btn) { btn.disabled = false; btn.textContent = "📽️ Házigazda (Kivetítő / Laptop)"; }
+  }
+}
+
+function buildHostLobby() {
+  const url = location.href.split('?')[0].split('#')[0] + '?szoba=' + H.code;
+  app.innerHTML = `
+  <div class="drape"></div>
+  <div class="hl">
+    <div class="hl-header">
+      <div>
+        <div class="kicker">Ciróka Főpróba Irányítópult</div>
+        <h1>Szobakód: <span style="color:var(--gold);font-family:Georgia,serif">${H.code}</span></h1>
+      </div>
+      <div style="text-align:right">
+        <div id="qr" style="display:inline-block;padding:6px;background:#fff;border-radius:6px;margin-bottom:6px"></div>
+        <div style="color:var(--mut);font-size:.85rem">${esc(url)}</div>
+      </div>
+    </div>
+
+    <div class="hl-controls">
+      <label style="display:flex;align-items:center;gap:8px">
+        ⏱ Próba hossza:
+        <input type="number" id="odur_m" min="1" max="15" value="${H.meta.durMin}" style="width:65px"> perc
+        <input type="number" id="odur_s" min="0" max="59" value="${H.meta.durSec}" style="width:65px"> mp
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;margin-left:14px;color:var(--mut)">
+        <input type="checkbox" id="oeasy" ${H.meta.easy ? 'checked' : ''}> Könnyű mód (kiírja kinek szól)
+      </label>
+      <button class="btn big" id="bstart_all" style="margin-left:auto">▶ Mindenki próbája indul!</button>
+      <button class="btn ghost" id="bsummary">🏆 Összesítés</button>
+      <button class="btn ghost" id="barchive">📦 Archiválás</button>
+    </div>
+
+    <div class="hl-grid" id="hteam_cards"></div>
+  </div>
+  <div id="summary_modal" class="modal"><div class="modal-box" id="summary_content"></div></div>`;
+
+  $('#odur_m').onchange = saveDuration;
+  $('#odur_s').onchange = saveDuration;
+  $('#oeasy').onchange = e => { H.meta.easy = e.target.checked; DB.update(`rooms/${H.code}/meta`, { easy: H.meta.easy }); };
+  $('#bstart_all').onclick = () => hostBeginAll();
+  $('#bsummary').onclick = showSummaryModal;
+  $('#barchive').onclick = archiveCurrentRun;
+
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js')
+    .then(() => { new QRCode($('#qr'), { text: url, width: 90, height: 90, colorDark: '#14080e', colorLight: '#fdf4e3' }); })
+    .catch(() => { $('#qr').style.display = 'none'; });
+
+  renderLobbyTeams();
+}
+
+function saveDuration() {
+  H.meta.durMin = Math.max(1, +$('#odur_m').value || 3);
+  H.meta.durSec = Math.max(0, Math.min(59, +$('#odur_s').value || 0));
+  DB.update(`rooms/${H.code}/meta`, { durMin: H.meta.durMin, durSec: H.meta.durSec });
+}
+
+function renderLobbyTeams() {
+  const container = $('#hteam_cards'); if (!container) return;
+  const by = {};
+  TEAM_PALETTE.forEach((_, i) => by[i] = []);
+  Object.values(H.players).forEach(p => { if (by[p.team]) by[p.team].push(p); });
+
+  container.innerHTML = TEAM_PALETTE.map((tp, i) => {
+    const tm = H.teams[i] || {};
+    const plist = by[i] || [];
+    const isReady = plist.length >= 2;
+    const isPlaying = tm.status === 'playing';
+    const isDone = tm.status === 'ended';
+    const isEnabled = tm.enabled !== false;
+
+    return `
+    <div class="tcard ${isEnabled ? '' : 'disabled'}" style="--tc:${tp.c}">
+      <div class="tcard-head">
+        <input class="tcard-name" value="${esc(tm.name || tp.def)}" data-team="${i}" placeholder="Csapat neve" ${isEnabled ? '' : 'disabled'}>
+        <label class="tcard-toggle">
+          <input type="checkbox" data-tgl="${i}" ${isEnabled ? 'checked' : ''}> Aktív
+        </label>
+      </div>
+      <div style="font-size:.85rem;color:var(--mut)">Tagok száma: <b>${plist.length} fő</b></div>
+      <div class="chips">
+        ${plist.map(p => `<span class="chip">${esc(p.name)}</span>`).join('') || '<em style="color:var(--mut)">Még senki sem csatlakozott</em>'}
+      </div>
+      <div class="tcard-act">
+        ${isDone ? `<div class="tcard-score">⭐ ${tm.score} pont</div>` : '<div></div>'}
+        <button class="btn sm" data-team="${i}" ${(!isReady || isPlaying || !isEnabled) ? 'disabled' : ''} onclick="hostBeginSingle(${i})">
+          ${isPlaying ? 'Próba fut…' : (isDone ? '🔁 Újrapróbálás' : '▶ Egyéni próba')}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  container.querySelectorAll('input[data-tgl]').forEach(chk => {
+    chk.onchange = e => {
+      const tid = e.target.dataset.tgl;
+      DB.update(`rooms/${H.code}/teams/${tid}`, { enabled: e.target.checked });
+    };
+  });
+
+  container.querySelectorAll('.tcard-name').forEach(inp => {
+    inp.onchange = e => {
+      const tid = e.target.dataset.team;
+      const val = e.target.value.trim() || TEAM_PALETTE[tid].def;
+      DB.update(`rooms/${H.code}/teams/${tid}`, { name: val });
+    };
+  });
+}
+
+function hostBeginAll() {
+  const valid = TEAM_PALETTE.map((_, i) => i).filter(i => {
+    const tm = H.teams[i] || {};
+    return tm.enabled !== false && Object.values(H.players).filter(p => p.team === i).length >= 2;
+  });
+  if (!valid.length) { toast('Legalább egy aktív csapatban 2 főnek lennie kell!'); return; }
+  valid.forEach(tid => setupAndStartTeam(tid));
+}
+
+function hostBeginSingle(tid) {
+  setupAndStartTeam(tid);
+}
+
+async function setupAndStartTeam(t) {
+  const now = DB.now();
+  const plist = Object.entries(H.players).map(([id, p]) => ({ id, ...p })).filter(p => p.team === t);
+  if (plist.length < 2) { toast('Ebben a csapatban nincs elég játékos!'); return; }
+
+  Sound.chime(0);
+  setTimeout(() => Sound.chime(1), 800);
+  setTimeout(() => Sound.chime(2), 1600);
+
+  const durMs = ((H.meta.durMin || 3) * 60 + (H.meta.durSec || 0)) * 1000;
+  const start = now + 4000;
+  const base = `rooms/${H.code}`;
+  const up = {};
+
+  const T = {
+    ids: [], names: {}, mood: CFG.mood0, done: 0, fails: 0, status: 'playing',
+    instr: {}, state: {}, ctrlList: [], ctrlMap: {}, poolRemain: [],
+    startTime: start, durMs, stageLevel: 1, lastSpawn: start - 1500,
+    log: [], dirty: false, iid: 0, score: 0, surv: 0, full: false, review: ''
+  };
+
+  const shuffledRoles = CIRÓKA_ROLES.slice().sort(() => Math.random() - 0.5);
+  const shuffledControls = THEATER_CONTROLS.slice().sort(() => Math.random() - 0.5);
+
+  plist.forEach((p, idx) => {
+    T.ids.push(p.id); T.names[p.id] = p.name;
+    const roleObj = shuffledRoles[idx % shuffledRoles.length];
+    up[`${base}/players/${p.id}/role`] = roleObj;
+
+    const myControls = [];
+    for (let ci = 0; ci < 4; ci++) {
+      const raw = shuffledControls.pop();
+      const ctrlId = raw.k + '_' + p.id.slice(-3);
+      const cData = { ...raw, id: ctrlId, owner: p.id, roleName: roleObj.n, roleIcon: roleObj.i };
+      myControls.push(cData);
+      T.ctrlList.push(cData);
+      T.ctrlMap[ctrlId] = cData;
+
+      let initialVal = false;
+      if (raw.t === 'fader' || raw.t === 'pot') initialVal = 1;
+      else if (raw.t === 'minisw') initialVal = [false, false, false];
+      T.state[ctrlId] = initialVal;
+    }
+    up[`${base}/players/${p.id}/controls`] = myControls;
+  });
+
+  T.poolRemain = shuffledControls;
+  H.G.teams[t] = T;
+  up[`${base}/teams/${t}`] = {
+    name: (H.teams[t] && H.teams[t].name) || TEAM_PALETTE[t].def,
+    color: TEAM_PALETTE[t].c,
+    status: 'playing',
+    start, durMs, mood: CFG.mood0, done: 0, fails: 0, score: null,
+    state: T.state
+  };
+  up[`${base}/instr/${t}`] = null;
+  up[`${base}/meta/phase`] = 'playing';
+
+  await DB.update('', up);
+
+  if (!H.actSub) {
+    H.actSub = DB.onAdd(`${base}/actions`, (k, a) => hostAction(a));
+    H.loop = setInterval(tick, 250);
+  }
+  buildHostGame();
+}
+
+function buildHostGame() {
+  app.innerHTML = `
+  <div class="hg">
+    <div class="hgh">
+      <div class="hgt">🎭 Ciróka Próba</div>
+      <div class="hclock" id="hclock">--:--</div>
+      <div>
+        <button class="btn sm ghost" id="bback_lobby">« Vissza a vezérlőpulthoz</button>
+      </div>
+    </div>
+    <div class="hteams" id="hgame_teams"></div>
+    <div class="hbanner" id="hbanner"></div>
+    <div class="hcount" id="hcount"></div>
+  </div>`;
+  $('#bback_lobby').onclick = () => { buildHostLobby(); };
+  updateHostGame(DB.now());
+}
+
+function updateHostGame(now) {
+  const container = $('#hgame_teams'); if (!container) return;
+  const activeTeams = Object.keys(H.G.teams).filter(t => H.G.teams[t].status === 'playing');
+
+  if (activeTeams.length > 0) {
+    const firstT = H.G.teams[activeTeams[0]];
+    const left = Math.max(0, firstT.startTime + firstT.durMs - now);
+    $('#hclock').textContent = fmt(left);
+    const cd = $('#hcount');
+    if (firstT.startTime > now) {
+      cd.style.display = 'flex'; cd.textContent = Math.ceil((firstT.startTime - now) / 1000);
+    } else cd.style.display = 'none';
+  }
+
+  container.innerHTML = TEAM_PALETTE.map((tp, t) => {
+    const T = H.G.teams[t];
+    const tm = H.teams[t] || {};
+    if (!T || T.status === 'idle' || tm.enabled === false) {
+      return `<div class="tc idle" style="--tc:${tp.c}"><h2>${esc(tm.name || tp.def)}</h2><div class="hev">${tm.enabled === false ? 'Kikapcsolt csapat' : 'Nem aktív próba'}</div></div>`;
+    }
+    const m = Math.max(0, Math.min(100, T.mood));
+    return `
+    <div class="tc" style="--tc:${tp.c}">
+      <h2>${esc(tm.name || tp.def)}</h2>
+      <div class="hmood"><i style="width:${m}%;--bs:${(100 / Math.max(m, 1) * 100)}%"></i></div>
+      <div class="hst"><span class="ok">✔ ${T.done}</span><span class="bad">✖ ${T.fails}</span><span>${T.status === 'ended' ? '⭐ ' + T.score : ''}</span></div>
+      <div class="hev" id="he_${t}"></div>
+      <ul class="hlog">${T.log.slice().reverse().map(l => `<li class="${l.k}">${esc(l.t)}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+
+function logT(T, kind, txt) { T.log.push({ k: kind, t: txt }); if (T.log.length > 5) T.log.shift(); }
+
+function showBanner(text, sub) {
+  const b = $('#hbanner'); if (!b) return;
+  b.innerHTML = `<b>${esc(text)}</b><small>${esc(sub || '')}</small>`;
+  b.classList.add('on');
+  setTimeout(() => b.classList.remove('on'), 3500);
+}
+
+async function upgradeTeamPanels(T, t, targetCount) {
+  if (T.poolRemain.length < T.ids.length) return;
+  const base = `rooms/${H.code}`;
+  const up = {};
+
+  T.ids.forEach(pid => {
+    const raw = T.poolRemain.pop();
+    if (!raw) return;
+    const ctrlId = raw.k + '_' + pid.slice(-3);
+    const cData = { ...raw, id: ctrlId, owner: pid };
+    T.ctrlList.push(cData);
+    T.ctrlMap[ctrlId] = cData;
+
+    let initialVal = false;
+    if (raw.t === 'fader' || raw.t === 'pot') initialVal = 1;
+    else if (raw.t === 'minisw') initialVal = [false, false, false];
+    T.state[ctrlId] = initialVal;
+
+    DB.get(`${base}/players/${pid}/controls`).then(ctrls => {
+      const arr = ctrls || [];
+      arr.push(cData);
+      DB.set(`${base}/players/${pid}/controls`, arr);
+    });
+  });
+
+  up[`${base}/teams/${t}/state`] = T.state;
+  await DB.update('', up);
+  showBanner("Átrendezés a színpadon!", `Új vezérlők érkeztek mindenkinek (${targetCount} panel)!`);
+}
+
+function spawnInto(T, t, now, elapsed) {
+  const currentInstructions = Object.values(T.instr);
+  const maxConcurrent = elapsed < 30000 ? 1 : (T.ids.length >= 5 ? 3 : 2);
+  if (currentInstructions.length >= maxConcurrent) return false;
+
+  const live = T.ids.filter(id => now - ((H.players[id] || {}).seen || 0) < 30000);
+  if (live.length < 2) return false;
+
+  const currentReaders = new Set(currentInstructions.map(i => i.reader));
+  const availableReaders = live.filter(id => !currentReaders.has(id));
+  if (!availableReaders.length) return false;
+
+  const pendingControls = new Set(currentInstructions.map(i => i.ctrl));
+  const candidateControls = T.ctrlList.filter(c => !pendingControls.has(c.id) && live.includes(c.owner));
+  if (!candidateControls.length) return false;
+
+  for (let k = 0; k < 12; k++) {
+    const reader = pick(availableReaders);
+    const otherControls = candidateControls.filter(c => c.owner !== reader);
+    if (!otherControls.length) continue;
+
+    const c = pick(otherControls);
+    const st = T.state[c.id];
+    let target, text;
+
+    if (c.t === 'rocker' || c.t === 'lever' || c.t === 'key') {
+      target = !st;
+      text = target ? c.on : c.off;
+    } else if (c.t === 'fader' || c.t === 'pot') {
+      do { target = rnd(1, 5); } while (target === st);
+      text = c.x.replace('{n}', target);
+    } else if (c.t === 'button') {
+      target = c.n || 1; text = c.x;
+    } else if (c.t === 'hold') {
+      target = 'hold'; text = c.x;
+    } else if (c.t === 'minisw') {
+      const idx = rnd(0, 2);
+      target = { idx, val: !st[idx] };
+      const labels = ['1.', '2.', '3.'];
+      text = c.x.replace('{which}', labels[idx]);
+    } else if (c.t === 'shake') {
+      target = 'shake'; text = c.x;
+    } else {
+      target = String(rnd(Math.pow(10, c.len - 1), Math.pow(10, c.len) - 1));
+      text = c.x.replace('{code}', target);
+    }
+
+    const ttl = Math.max(CFG.ttlMin, CFG.ttl0 - Math.floor(elapsed / 25000) * CFG.ttlStep);
+    const id = 'i' + (++T.iid);
+    const tag = H.meta.easy ? `${c.l} (${T.names[c.owner]})` : '';
+
+    const ins = { ctrl: c.id, text, reader, owner: c.owner, type: c.t, created: now, expires: now + ttl, tag, target, presses: 0, lastPress: 0 };
+    T.instr[id] = ins;
+    DB.set(`rooms/${H.code}/instr/${t}/${id}`, { ctrl: ins.ctrl, text, reader, owner: c.owner, type: c.t, created: now, expires: ins.expires, tag: ins.tag });
+    return true;
+  }
+  return false;
+}
+
+function hostAction(a) {
+  if (!a || !H.G) return;
+  const now = DB.now();
+  const T = H.G.teams[a.team];
+  if (!T || T.status !== 'playing' || now < T.startTime) return;
+
+  const c = T.ctrlMap[a.ctrl];
+  if (!c || c.owner !== a.pid) return;
+
+  const entry = Object.entries(T.instr).find(([id, i]) => i.ctrl === c.id);
+  const id = entry && entry[0], inst = entry && entry[1];
+
+  if (c.t === 'rocker' || c.t === 'lever' || c.t === 'key') {
+    T.state[c.id] = !!a.v;
+    DB.set(`rooms/${H.code}/teams/${a.team}/state/${c.id}`, T.state[c.id]);
+    if (inst && inst.target === T.state[c.id]) complete(T, a.team, id);
+  } else if (c.t === 'fader' || c.t === 'pot') {
+    T.state[c.id] = Number(a.v);
+    DB.set(`rooms/${H.code}/teams/${a.team}/state/${c.id}`, T.state[c.id]);
+    if (inst && inst.target === T.state[c.id]) complete(T, a.team, id);
+  } else if (c.t === 'minisw') {
+    T.state[c.id][a.v.idx] = a.v.val;
+    DB.set(`rooms/${H.code}/teams/${a.team}/state/${c.id}`, T.state[c.id]);
+    if (inst && inst.target.idx === a.v.idx && inst.target.val === a.v.val) complete(T, a.team, id);
+  } else if (c.t === 'hold' || c.t === 'shake') {
+    if (inst && inst.target === a.v) complete(T, a.team, id);
+  } else if (c.t === 'button') {
+    if (!inst) { penalty(T, CFG.strayPenalty, `✖ Felesleges: ${c.l}`); return; }
+    if (now - inst.lastPress > 3000) inst.presses = 0;
+    inst.presses++; inst.lastPress = now;
+    if (inst.presses >= inst.target) complete(T, a.team, id);
+  } else if (c.t === 'code') {
+    if (!inst) return;
+    if (String(a.v) === String(inst.target)) complete(T, a.team, id);
+    else penalty(T, CFG.wrongPenalty, `✖ Hibás kód: ${c.l}`);
+  }
+}
+
+function complete(T, t, id) {
+  const i = T.instr[id]; if (!i) return;
+  const c = T.ctrlMap[i.ctrl];
+  delete T.instr[id];
+  DB.remove(`rooms/${H.code}/instr/${t}/${id}`);
+  T.done++; T.mood = Math.min(100, T.mood + CFG.okBonus); T.dirty = true;
+  Sound.ok();
+  logT(T, 'ok', `✔ ${c.l}`);
+}
+
+function penalty(T, amount, txt) {
+  T.mood -= amount; T.fails++; T.dirty = true;
+  Sound.bad();
+  logT(T, 'bad', txt);
+}
+
+function endTeam(t, full, now) {
+  const T = H.G.teams[t];
+  T.status = 'ended';
+  T.full = full;
+  T.surv = Math.floor(Math.min(now - T.startTime, T.durMs) / 1000);
+  T.mood = Math.max(0, T.mood);
+  T.score = Math.max(0, T.done * 10 + T.surv - T.fails * 5 + (full ? 150 + Math.round(T.mood) : 0));
+  T.review = pick(full ? REV.win : (T.surv > T.durMs / 2000 ? REV.mid : REV.low));
+  T.instr = {};
+
+  DB.remove(`rooms/${H.code}/instr/${t}`);
+  DB.update(`rooms/${H.code}/teams/${t}`, {
+    status: 'ended', mood: Math.round(T.mood), done: T.done, fails: T.fails,
+    surv: T.surv, full, score: T.score, review: T.review
+  });
+  logT(T, full ? 'ok' : 'bad', full ? '🎉 Sikeres próbafolyamat!' : '💥 A bemutató elmarad.');
+}
+
+function tick() {
+  const now = DB.now();
+  for (const t in H.G.teams) {
+    const T = H.G.teams[t];
+    if (T.status !== 'playing') continue;
+    if (now < T.startTime) continue;
+
+    const el = now - T.startTime;
+
+    if (T.stageLevel === 1 && el > T.durMs * 0.35) {
+      T.stageLevel = 2;
+      upgradeTeamPanels(T, t, 5);
+    } else if (T.stageLevel === 2 && el > T.durMs * 0.70) {
+      T.stageLevel = 3;
+      upgradeTeamPanels(T, t, 6);
+    }
+
+    for (const id in T.instr) {
+      const i = T.instr[id];
+      if (i.expires <= now) {
+        delete T.instr[id];
+        DB.remove(`rooms/${H.code}/instr/${t}/${id}`);
+        penalty(T, CFG.expirePenalty, `⏱ Lejárt: ${i.text}`);
+      }
+    }
+
+    if (T.mood <= 0) { endTeam(t, false, now); continue; }
+    if (el >= T.durMs) { endTeam(t, true, now); continue; }
+
+    const spawnDelay = el < 30000 ? 5500 : Math.max(CFG.spawnMin, CFG.spawn0 - Math.floor(el / 25000) * CFG.spawnStep);
+    if (now - T.lastSpawn >= spawnDelay) {
+      if (spawnInto(T, t, now, el)) T.lastSpawn = now;
+    }
+
+    if (T.dirty) {
+      DB.update(`rooms/${H.code}/teams/${t}`, { mood: Math.max(0, Math.round(T.mood)), done: T.done, fails: T.fails });
+      T.dirty = false;
+    }
+  }
+  updateHostGame(now);
+}
+
+function showSummaryModal() {
+  const modal = $('#summary_modal');
+  const box = $('#summary_content');
+  const endedTeams = Object.entries(H.teams)
+    .filter(([_, tm]) => tm.score !== null && tm.score !== undefined)
+    .map(([t, tm]) => ({ t, ...tm }))
+    .sort((a, b) => b.score - a.score);
+
+  box.innerHTML = `
+    <h2 style="font-size:2.4rem;color:var(--gold);margin-bottom:16px">🏆 Próbaeredmények összesítése</h2>
+    ${endedTeams.length ? endedTeams.map((tm, idx) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--p2);border-left:8px solid ${tm.color};border-radius:10px;margin-bottom:10px">
+        <div>
+          <b style="font-size:1.4rem;color:${tm.color}">${idx + 1}. ${esc(tm.name)}</b>
+          <div style="color:var(--mut);font-size:.9rem">Végrehajtott: ${tm.done || 0} | Hibák: ${tm.fails || 0} | Túlélt idő: ${fmt((tm.surv || 0) * 1000)}</div>
+          <em style="color:var(--cream);font-size:.95rem">„${esc(tm.review || '')}”</em>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:2.8rem;color:var(--gold)">${tm.score}</div>
+      </div>`).join('') : '<p style="color:var(--mut)">Még egyetlen csapat sem fejezte be a próbát.</p>'}
+    <div style="text-align:right;margin-top:20px">
+      <button class="btn" onclick="$('#summary_modal').classList.remove('on')">Bezárás</button>
+    </div>`;
+  modal.classList.add('on');
+}
+
+async function archiveCurrentRun() {
+  if (!confirm('Biztosan archiválod és törlöd a jelenlegi pontszámokat egy új körhöz?')) return;
+  const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+  await DB.set(`rooms/${H.code}/archives/${ts}`, { teams: H.teams, archivedAt: DB.now() });
+
+  const resetTeams = {};
+  TEAM_PALETTE.forEach((tp, i) => {
+    resetTeams[i] = {
+      name: (H.teams[i] && H.teams[i].name) || tp.def,
+      color: tp.c,
+      enabled: H.teams[i] ? H.teams[i].enabled !== false : true,
+      status: 'lobby',
+      mood: 100, done: 0, fails: 0, score: null
+    };
+  });
+  H.G = { teams: {} };
+  await DB.update(`rooms/${H.code}`, { teams: resetTeams, instr: null, actions: null });
+  toast('Sikeresen archiválva!');
+  buildHostLobby();
+}
+
+/* ============================================================
+   JÁTÉKOS FELÜLET (TELEFON)
+   ============================================================ */
+let P = null;
+
+function showJoin(prefill) {
+  app.innerHTML = `
+  <div class="drape"></div>
+  <div class="center">
+    <h1>Csatlakozás</h1>
+    <div class="stack">
+      <input type="text" id="jcode" placeholder="Szobakód (4 betű)" maxlength="4" autocapitalize="characters" value="${esc(prefill)}">
+      <input type="text" id="jname" placeholder="A neved" maxlength="16">
+      <button class="btn big" id="jnext">Tovább</button>
+    </div>
+    <div id="jteams" class="stack"></div>
+  </div>`;
+  $('#jnext').onclick = joinStep2;
+}
+
+async function joinStep2() {
+  Sound.init();
+  const code = $('#jcode').value.trim().toUpperCase();
+  const name = $('#jname').value.trim();
+  if (code.length !== 4) { toast('A szobakód 4 betűs.'); return; }
+  if (!name) { toast('Add meg a neved!'); return; }
+
+  const meta = await DB.get(`rooms/${code}/meta`);
+  if (!meta) { toast('Nincs ilyen szoba.'); return; }
+  const teams = await DB.get(`rooms/${code}/teams`) || {};
+
+  const activeTeams = TEAM_PALETTE.map((tp, i) => ({ i, ...tp, ...teams[i] })).filter(t => t.enabled !== false);
+  if (!activeTeams.length) { toast('Egyetlen csapat sincs engedélyezve a házigazdánál!'); return; }
+
+  $('#jteams').innerHTML = `<div class="kicker">Válassz csapatot</div>` + activeTeams.map(t => `
+    <button class="teambtn" style="--tc:${t.c}" onclick="joinTeam('${code}', '${esc(name)}', ${t.i})">
+      ${esc(t.name || t.def)}
+    </button>`).join('');
+}
+
+async function joinTeam(code, name, team) {
+  const pid = 'p' + Math.random().toString(36).slice(2, 9);
+  const now = DB.now();
+  await DB.set(`rooms/${code}/players/${pid}`, { name, team, joinedAt: now, seen: now });
+  try { sessionStorage.setItem('ciroka-proba', JSON.stringify({ code, pid })); } catch (e) {}
+  startPlayerSession(code, pid, name, team);
+}
+
+function startPlayerSession(code, pid, name, team) {
+  P = { code, pid, name, team, role: null, controls: [], meta: {}, tm: {}, instr: {}, keypads: {}, timer: null, activeShakeId: null };
+  P.unsubs = [
+    DB.on(`rooms/${code}/meta`, m => { P.meta = m || {}; checkPlayerRoute(); }),
+    DB.on(`rooms/${code}/players/${pid}`, p => {
+      if (p) {
+        P.role = p.role;
+        const oldLen = (P.controls || []).length;
+        P.controls = p.controls || [];
+        if (P.mode === 'game' && oldLen !== P.controls.length) buildPlayerGame();
+        checkPlayerRoute();
+      }
+    }),
+    DB.on(`rooms/${code}/teams/${team}`, t => { P.tm = t || {}; checkPlayerRoute(); })
+  ];
+  setInterval(() => DB.update(`rooms/${code}/players/${pid}`, { seen: DB.now() }), 5000);
+}
+
+function checkPlayerRoute() {
+  if (!P) return;
+  const tm = P.tm;
+  if (!tm || tm.status === 'lobby') {
+    if (P.mode !== 'lobby') { P.mode = 'lobby'; buildPlayerLobby(); }
+  } else if (tm.status === 'playing') {
+    if (P.mode !== 'game') { P.mode = 'game'; buildPlayerGame(); }
+  } else if (tm.status === 'ended') {
+    if (P.mode !== 'end') { P.mode = 'end'; buildPlayerEnd(); }
+  }
+}
+
+function buildPlayerLobby() {
+  const tp = TEAM_PALETTE[P.team];
+  app.innerHTML = `
+  <div class="drape"></div>
+  <div class="center" style="--tc:${tp.c}">
+    <div class="kicker">Készen állsz, ${esc(P.name)}?</div>
+    <h1 style="color:var(--tc);margin-bottom:12px">${esc(P.tm.name || tp.def)}</h1>
+    <p class="lead">Várakozás a próbára. Figyeld a kivetítőt, és készülj a hangos együttműködésre!</p>
+  </div>`;
+}
+
+function buildPlayerGame() {
+  const R = P.role || { n: 'Bábszínész', i: '🎪' };
+  const tp = TEAM_PALETTE[P.team];
+
+  const controlsHTML = P.controls.map((c, idx) => {
+    let body = '';
+    if (c.t === 'rocker') {
+      body = `
+      <div class="rocker-box">
+        <div class="rocker-plate">
+          <div class="screw tl"></div><div class="screw tr"></div>
+          <div class="screw bl"></div><div class="screw br"></div>
+          <div class="rocker-switch" id="rocker_${c.id}">
+            <div class="rocker-top">OFF</div>
+            <div class="rocker-bot">ON</div>
+          </div>
+        </div>
+      </div>`;
+    } else if (c.t === 'lever') {
+      body = `
+      <div class="lever-box">
+        <div class="lever-track down" id="lever_${c.id}">
+          <div class="lever-slot"></div>
+          <div class="lever-handle" id="lh_${c.id}">KAR</div>
+        </div>
+      </div>`;
+    } else if (c.t === 'fader') {
+      body = `
+      <div class="fader-box">
+        <div class="fader-scale"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        <div class="fader-track" id="ftrack_${c.id}">
+          <div class="fader-groove"></div>
+          <div class="fader-knob" id="fknob_${c.id}" style="bottom:0px"></div>
+        </div>
+      </div>`;
+    } else if (c.t === 'hold') {
+      body = `
+      <div class="hold-box" id="holdwrap_${c.id}">
+        <svg class="hold-svg" width="90" height="90">
+          <circle class="hold-circle-bg" cx="45" cy="45" r="40"></circle>
+          <circle class="hold-circle-bar" id="hbar_${c.id}" cx="45" cy="45" r="40"></circle>
+        </svg>
+        <button class="hold-btn" id="hbtn_${c.id}">TARTSD!</button>
+      </div>`;
+    } else if (c.t === 'minisw') {
+      body = `
+      <div class="minisw-box" id="mswbox_${c.id}">
+        ${[0, 1, 2].map(i => `
+          <div class="msw" id="msw_${c.id}_${i}" onclick="toggleMiniSw('${c.id}', ${i})">
+            <div class="msw-led"></div>
+            <div class="msw-lever"></div>
+          </div>`).join('')}
+      </div>`;
+    } else if (c.t === 'key') {
+      body = `
+      <div class="key-box">
+        <div class="key-plate" id="key_${c.id}">
+          <div class="key-bow"></div>
+          <div class="key-hole"></div>
+        </div>
+        <span style="font-size:.7rem;color:var(--mut)">KULCS</span>
+      </div>`;
+    } else if (c.t === 'pot') {
+      body = `
+      <div class="pot-box" id="pwrap_${c.id}">
+        <div class="pot-dial-wrap">
+          <div class="pot-dial" id="pot_${c.id}" style="transform:rotate(-120deg)"></div>
+        </div>
+        <div class="pot-val" id="potval_${c.id}">1</div>
+      </div>`;
+    } else if (c.t === 'code') {
+      body = `
+      <div class="keypad-box">
+        <div class="keypad-disp" id="disp_${c.id}">_ _ _ _</div>
+        <div class="keypad-grid">
+          ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="kbtn" onclick="pressPad('${c.id}', '${n}', ${c.len})">${n}</button>`).join('')}
+          <button class="kbtn action" onclick="clearPad('${c.id}')">C</button>
+          <button class="kbtn" onclick="pressPad('${c.id}', '0', ${c.len})">0</button>
+          <button class="kbtn action" onclick="submitPad('${c.id}')">OK</button>
+        </div>
+      </div>`;
+    } else if (c.t === 'shake') {
+      body = `
+      <div class="push-box">
+        <div style="font-size:2.2rem;animation:popshake .5s infinite">📳</div>
+        <button class="btn sm ghost" style="margin-top:6px;font-size:.8rem" onclick="triggerShakeAction('${c.id}')">Kiváltás</button>
+      </div>`;
+    } else {
+      body = `
+      <div class="push-box">
+        <button class="push-btn" onclick="sendAct('${c.id}', 1)">NYOMD!</button>
+      </div>`;
+    }
+
+    return `
+    <div class="ctl" id="ctl_${c.id}">
+      <div class="fz">❄ LEFAGYOTT</div>
+      <div class="ctl-title">${esc(c.l)}</div>
+      ${body}
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+  <div class="pg" style="--tc:${tp.c}">
+    <div class="ph">
+      <span class="pt">${R.i} ${esc(R.n)}</span>
+      <span class="ptime" id="ptime">--:--</span>
+    </div>
+    <div class="moodw"><div class="moodb" id="pmood"></div></div>
+    <div class="pinstr" id="pinstr"></div>
+    <div class="ctrls">${controlsHTML}</div>
+    <div class="pdark" id="pdark">A rendező leállította a jelenetet…</div>
+  </div>`;
+
+  setupControlListeners();
+
+  P.gsubs = [
+    DB.on(`rooms/${P.code}/instr/${P.team}`, v => { P.instr = v || {}; renderPlayerInstructions(); checkShakePopup(); }),
+    DB.on(`rooms/${P.code}/teams/${P.team}/state`, v => { syncControlsState(v || {}); })
+  ];
+
+  P.timer = setInterval(playerFrame, 150);
+  initMotionSensor();
+}
+
+function sendAct(ctrl, v) {
+  vib(14);
+  DB.push(`rooms/${P.code}/actions`, { team: P.team, pid: P.pid, ctrl, v });
+}
+
+/* Érintés / Drag eseménykezelők + Autentikus hangok */
+function setupControlListeners() {
+  P.controls.forEach(c => {
+    if (c.t === 'rocker') {
+      const el = $(`#rocker_${c.id}`);
+      if (el) el.onclick = () => {
+        const next = !el.classList.contains('on');
+        el.classList.toggle('on', next);
+        Sound.switchClick();
+        sendAct(c.id, next);
+      };
+    } else if (c.t === 'lever') {
+      const el = $(`#lever_${c.id}`);
+      if (el) el.onclick = () => {
+        const isUp = el.classList.contains('up');
+        const next = !isUp;
+        el.classList.toggle('up', next);
+        el.classList.toggle('down', !next);
+        Sound.leverClunk();
+        sendAct(c.id, next);
+      };
+    } else if (c.t === 'key') {
+      const el = $(`#key_${c.id}`);
+      if (el) el.onclick = () => {
+        const next = !el.classList.contains('turned');
+        el.classList.toggle('turned', next);
+        Sound.keyTurn();
+        sendAct(c.id, next);
+      };
+    } else if (c.t === 'pot') {
+      // Potméter tekerése: kattintásra ÉS függőleges ujjhúzásra (drag) is működik!
+      const wrap = $(`#pwrap_${c.id}`);
+      const dial = $(`#pot_${c.id}`);
+      if (wrap && dial) {
+        let cur = 1, startY = 0, isDragging = false;
+
+        const updateVal = (newVal) => {
+          if (newVal !== cur && newVal >= 1 && newVal <= 5) {
+            cur = newVal;
+            dial.style.transform = `rotate(${(cur - 1) * 60 - 120}deg)`;
+            $(`#potval_${c.id}`).textContent = cur;
+            Sound.potTick();
+            sendAct(c.id, cur);
+          }
+        };
+
+        wrap.onpointerdown = e => {
+          wrap.setPointerCapture(e.pointerId);
+          startY = e.clientY;
+          isDragging = true;
+        };
+
+        wrap.onpointermove = e => {
+          if (!isDragging) return;
+          const dy = startY - e.clientY; // felfelé húzás = növekedés
+          const step = Math.round(dy / 25);
+          if (step !== 0) {
+            updateVal(Math.max(1, Math.min(5, cur + step)));
+            startY = e.clientY;
+          }
+        };
+
+        wrap.onpointerup = e => {
+          if (isDragging && Math.abs(startY - e.clientY) < 6) {
+            // Sima érintés/kattintás esetén lép egyet körbe
+            updateVal((cur % 5) + 1);
+          }
+          isDragging = false;
+        };
+        wrap.onpointercancel = () => { isDragging = false; };
+      }
+    } else if (c.t === 'fader') {
+      const track = $(`#ftrack_${c.id}`), knob = $(`#fknob_${c.id}`);
+      if (track && knob) {
+        let dragging = false, lastVal = -1;
+        const setPos = (y) => {
+          const rect = track.getBoundingClientRect();
+          const relY = Math.max(0, Math.min(rect.height, y - rect.top));
+          const pct = 1 - (relY / rect.height);
+          const val = Math.max(1, Math.min(5, Math.round(pct * 4) + 1));
+          knob.style.bottom = ((val - 1) / 4 * (rect.height - 22)) + 'px';
+          if (val !== lastVal) {
+            lastVal = val;
+            Sound.potTick();
+            sendAct(c.id, val);
+          }
+        };
+        track.onpointerdown = e => { dragging = true; track.setPointerCapture(e.pointerId); setPos(e.clientY); };
+        track.onpointermove = e => { if (dragging) setPos(e.clientY); };
+        track.onpointerup = () => { dragging = false; };
+      }
+    } else if (c.t === 'hold') {
+      const btn = $(`#hbtn_${c.id}`), bar = $(`#hbar_${c.id}`);
+      let holdTimer = null, progress = 0;
+      const startHold = () => {
+        progress = 0;
+        holdTimer = setInterval(() => {
+          progress += 50;
+          const offset = 251 - (progress / 3000) * 251;
+          if (bar) bar.style.strokeDashoffset = Math.max(0, offset);
+          if (progress >= 3000) {
+            clearInterval(holdTimer);
+            Sound.ok();
+            sendAct(c.id, 'hold');
+            if (bar) bar.style.strokeDashoffset = 251;
+          }
+        }, 50);
+      };
+      const cancelHold = () => {
+        clearInterval(holdTimer);
+        if (bar) bar.style.strokeDashoffset = 251;
+      };
+      btn.onpointerdown = startHold;
+      btn.onpointerup = cancelHold;
+      btn.onpointercancel = cancelHold;
+    }
+  });
+}
+
+function toggleMiniSw(cid, idx) {
+  const sw = $(`#msw_${cid}_${idx}`);
+  if (sw) {
+    const next = !sw.classList.contains('on');
+    sw.classList.toggle('on', next);
+    Sound.switchClick();
+    sendAct(cid, { idx, val: next });
+  }
+}
+
+function pressPad(cid, num, maxlen) {
+  Sound.switchClick();
+  P.keypads[cid] = (P.keypads[cid] || '') + num;
+  if (P.keypads[cid].length > maxlen) P.keypads[cid] = P.keypads[cid].slice(-maxlen);
+  $(`#disp_${cid}`).textContent = P.keypads[cid];
+}
+function clearPad(cid) {
+  Sound.switchClick();
+  P.keypads[cid] = '';
+  $(`#disp_${cid}`).textContent = '_ _ _ _';
+}
+function submitPad(cid) {
+  Sound.switchClick();
+  if (P.keypads[cid]) {
+    sendAct(cid, P.keypads[cid]);
+    clearPad(cid);
+  }
+}
+
+function syncControlsState(stateMap) {
+  P.controls.forEach(c => {
+    if (stateMap[c.id] === undefined) return;
+    const val = stateMap[c.id];
+    if (c.t === 'rocker') {
+      const el = $(`#rocker_${c.id}`);
+      if (el) el.classList.toggle('on', !!val);
+    } else if (c.t === 'lever') {
+      const el = $(`#lever_${c.id}`);
+      if (el) { el.classList.toggle('up', !!val); el.classList.toggle('down', !val); }
+    } else if (c.t === 'key') {
+      const el = $(`#key_${c.id}`);
+      if (el) el.classList.toggle('turned', !!val);
+    } else if (c.t === 'pot') {
+      const el = $(`#pot_${c.id}`);
+      if (el) {
+        el.style.transform = `rotate(${(val - 1) * 60 - 120}deg)`;
+        $(`#potval_${c.id}`).textContent = val;
+      }
+    } else if (c.t === 'fader') {
+      const knob = $(`#fknob_${c.id}`);
+      if (knob) knob.style.bottom = ((val - 1) / 4 * 74) + 'px';
+    } else if (c.t === 'minisw' && Array.isArray(val)) {
+      val.forEach((st, i) => {
+        const sw = $(`#msw_${c.id}_${i}`);
+        if (sw) sw.classList.toggle('on', !!st);
+      });
+    }
+  });
+}
+
+function renderPlayerInstructions() {
+  const box = $('#pinstr'); if (!box) return;
+  const list = Object.entries(P.instr).filter(([_, i]) => i.reader === P.pid);
+
+  box.innerHTML = list.map(([id, i]) => `
+    <div class="ic ${i.target === 'hold' ? 'coop' : ''}" data-exp="${i.expires}" data-crt="${i.created}">
+      <div class="it">${esc(i.text)}</div>
+      ${i.tag ? `<div class="itag">Kinek szól: ${esc(i.tag)}</div>` : ''}
+      <div class="ibar"><i></i></div>
+    </div>`).join('') || `<div class="inone">Most nincs új utasításod – figyeld a többieket és halld meg mit kiabálnak!</div>`;
+}
+
+/* Rázás popup ellenőrzése */
+function checkShakePopup() {
+  if (!P || P.mode !== 'game') return;
+  // Megkeressük, hogy van-e olyan feladat folyamatban, ahol P a rázós vezérlő gazdája
+  const myShakeTask = Object.values(P.instr).find(i => i.type === 'shake' && i.owner === P.pid);
+  const popup = $('#shake_popup');
+  if (myShakeTask) {
+    P.activeShakeId = myShakeTask.ctrl;
+    $('#shake_msg').textContent = myShakeTask.text;
+    $('#shake_fallback_btn').onclick = () => triggerShakeAction(P.activeShakeId);
+    popup.classList.add('on');
+    vib([100, 50, 100]);
+  } else {
+    P.activeShakeId = null;
+    popup.classList.remove('on');
+  }
+}
+
+function triggerShakeAction(cid) {
+  const targetId = cid || P.activeShakeId;
+  if (targetId) {
+    sendAct(targetId, 'shake');
+    $('#shake_popup').classList.remove('on');
+  }
+}
+
+function playerFrame() {
+  const now = DB.now();
+  const tm = P.tm;
+  if (tm && tm.durMs) {
+    const left = Math.max(0, tm.start + tm.durMs - now);
+    $('#ptime').textContent = fmt(left);
+    const mb = $('#pmood');
+    if (mb) mb.style.width = (tm.mood || 0) + '%';
+  }
+
+  document.querySelectorAll('.ic').forEach(el => {
+    const exp = +el.dataset.exp, crt = +el.dataset.crt;
+    const r = Math.max(0, Math.min(1, (exp - now) / (exp - crt)));
+    const bar = el.querySelector('.ibar');
+    bar.firstElementChild.style.width = (r * 100) + '%';
+    bar.classList.toggle('low', r < 0.3);
+  });
+}
+
+function buildPlayerEnd() {
+  clearInterval(P.timer);
+  $('#shake_popup').classList.remove('on');
+  const tm = P.tm || {};
+  app.innerHTML = `
+  <div class="drape"></div>
+  <div class="center">
+    <h1>${tm.full ? '🎉 Sikeres próbafolyamat!' : '💥 A bemutató elmarad.'}</h1>
+    <div style="font-family:Georgia,serif;font-size:5rem;color:var(--gold);margin:14px 0">${tm.score || 0}</div>
+    <div class="kicker">szerzett produkciós pont</div>
+    <p class="lead" style="margin-top:20px"><em>„${esc(tm.review || '')}”</em></p>
+    <p style="color:var(--mut)">Figyeld az összesített rangsort a kivetítőn!</p>
+  </div>`;
+}
+
+function initMotionSensor() {
+  let lastX = null, lastY = null, lastZ = null;
+  window.addEventListener('devicemotion', e => {
+    const acc = e.accelerationIncludingGravity;
+    if (!acc) return;
+    if (lastX !== null) {
+      const delta = Math.abs(acc.x - lastX) + Math.abs(acc.y - lastY) + Math.abs(acc.z - lastZ);
+      if (delta > 25 && P.activeShakeId) {
+        triggerShakeAction(P.activeShakeId);
+      }
+    }
+    lastX = acc.x; lastY = acc.y; lastZ = acc.z;
+  });
+}
+
+/* ============================================================
+   INDÍTÁS
+   ============================================================ */
+(async function boot() {
+  try {
+    await initDB();
+  } catch (e) {
+    app.innerHTML = `<div class="center"><h1>Hiba</h1><p>${esc(e.message)}</p></div>`;
+    return;
+  }
+  const q = new URLSearchParams(location.search);
+  const room = (q.get('szoba') || '').toUpperCase();
+  if (room) showJoin(room); else showLanding();
+})();
+</script>
+</body>
+</html>
