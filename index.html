@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ciróka Próba v12</title>
+<title>Ciróka Dreamteam - a végső próba</title>
 <style>
 :root{
   --bg:#14080e;--p1:#220e18;--p2:#321525;--gold:#f3c458;--cream:#fdf4e3;--mut:#b0988a;
@@ -156,14 +156,6 @@ input[type=text],input[type=number]{background:var(--p1);color:var(--cream);bord
 .rocker-switch.on .rocker-bot{background:linear-gradient(180deg,#27ae60,#1e824c);color:#fff;box-shadow:inset 0 0 8px #0f0}
 .rocker-switch:not(.on) .rocker-top{background:linear-gradient(180deg,#e74c3c,#c0392b);color:#fff;box-shadow:inset 0 0 8px #f00}
 
-.lever-box{height:min(96cqh,112px);aspect-ratio:.8;max-width:96cqw;background:repeating-linear-gradient(45deg,#24141e 0 8px,#b8860b 8px 16px);border:3px solid #221;border-radius:10px;padding:5%;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
-.lever-track{position:relative;width:46%;height:100%;background:#0d0509;border-radius:6px;border:2px solid #000}
-.lever-slot{position:absolute;left:50%;top:8%;bottom:8%;width:8px;transform:translateX(-50%);background:#000;border-radius:4px}
-.lever-handle{position:absolute;left:50%;width:190%;height:38%;transform:translateX(-50%);background:radial-gradient(circle,#ff4d4d,#990000);border:3px solid #4a0000;border-radius:6px;box-shadow:0 4px 10px #000;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:900;transition:top .15s cubic-bezier(.2,0,.2,1)}
-.lever-track.up .lever-handle{top:2%;background:radial-gradient(circle,#2ecc71,#1e824c);border-color:#0e4422}
-.lever-track.up .lever-handle::after{content:'FEL'}
-.lever-track.down .lever-handle{top:60%}
-.lever-track.down .lever-handle::after{content:'LE'}
 
 .slide-box{width:min(96cqw,172px);display:flex;flex-direction:column;align-items:center;gap:5px}
 .sl-track{width:100%;height:min(54cqh,54px);border-radius:999px;background:#0d0509;border:2px solid #4a293b;position:relative;touch-action:none;cursor:ew-resize;box-shadow:inset 0 2px 6px #000}
@@ -199,6 +191,58 @@ input[type=text],input[type=number]{background:var(--p1);color:var(--cream);bord
 .ngb:not(.on){background:linear-gradient(180deg,#4a2a2a,#2a1414);color:#b99}
 .ngb.on{box-shadow:0 0 10px #f55,inset 0 0 6px #fff6}
 .pwr{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#verfoot{position:fixed;left:0;right:0;bottom:max(4px,env(safe-area-inset-bottom,0px));text-align:center;font-size:.7rem;color:#8b7a85;opacity:.7;pointer-events:none;z-index:5}
+body:has(.pg) #verfoot,body:has(.hl-header) #verfoot{display:none}
+.hpause .btn{margin-top:22px;font-size:1.6rem;padding:14px 36px;font-family:system-ui}
+.tcard-col{width:26px;height:26px;border-radius:50%;border:2px solid #fff8;background:var(--tc);cursor:pointer;flex:none;padding:0}
+.colpick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:8px;background:#0007;border-radius:8px;margin:6px 0}
+.colpick[hidden]{display:none}
+.colpick button{aspect-ratio:1;border-radius:50%;border:2px solid #0008;cursor:pointer;padding:0}
+.colpick button.sel{border-color:#fff;box-shadow:0 0 0 2px #000}
+details.hist{margin-top:6px;font-size:.8rem;color:var(--mut)}
+details.hist summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--gold);border-radius:5px;color:var(--gold);font-weight:900}
+details.hist summary::-webkit-details-marker{display:none}
+details.hist ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+details.hist li b{color:var(--cream)}
+.pinstr{height:clamp(96px,16.5dvh,140px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;flex:none;box-sizing:border-box}
+.pinstr::-webkit-scrollbar{display:none}
+.pinstr .ic{padding:6px 12px;flex:none}
+.pinstr .it{font-size:1.1rem}
+.pinstr .ibar{margin-top:5px}
+.pinstr .inone{display:flex;align-items:center;justify-content:center;height:100%;padding:0 12px}
+.pbanner{position:absolute;left:12px;right:12px;top:48px;margin:0;z-index:30;box-shadow:0 4px 14px #000a}
+.ctl.spark{animation:sparkf .16s steps(2) infinite;box-shadow:0 0 16px 4px #ffd54f,inset 0 0 14px #ff9800}
+.ctl.spark::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 25%,#fff 0 3px,transparent 4px),radial-gradient(circle at 78% 60%,#ffe082 0 3px,transparent 4px),radial-gradient(circle at 55% 12%,#fff 0 2px,transparent 3px)}
+@keyframes sparkf{50%{filter:brightness(1.6)}}
+.pg.flicker{animation:flk .14s steps(2) infinite}
+@keyframes flk{50%{opacity:.3}}
+.pg.mirror{transform:scaleX(-1)}
+.pg.flip.mirror{transform:rotate(180deg) scaleX(-1)}
+.lb-toggle{background:#120a0e;border:2px solid var(--ac);color:var(--ac);border-radius:4px;letter-spacing:.05em}
+.lb-gear{background:linear-gradient(180deg,#3b3b3b,#151515);border:2px solid #ffb300;color:#ffcc4d;border-radius:4px;letter-spacing:.05em}
+.tg-box{height:min(98cqh,120px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:none}
+.tg-lab{font-size:.74rem;font-weight:900;letter-spacing:.08em;color:#7d6a75;line-height:1}
+.tg-box:has(.tg-stick.on) .tg-lab.on{color:#3ddc84}
+.tg-box:has(.tg-stick:not(.on)) .tg-lab.off{color:#ff5a4d}
+.tg-ring{width:min(48cqh,58cqw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2f2,#9a9a9a 45%,#4a4a4a 78%);border:3px solid #151515;position:relative;box-shadow:0 3px 8px #000,inset 0 0 0 5px #6a6a6a}
+.tg-ring::before{content:'';position:absolute;inset:24%;border-radius:50%;background:#050203;box-shadow:inset 0 3px 6px #000}
+.tg-stick{position:absolute;left:50%;bottom:50%;width:16%;height:30%;margin-left:-8%;transform-origin:50% 100%;transform:rotate(180deg);background:linear-gradient(90deg,#858585,#fdfdfd 45%,#757575);border-radius:5px 5px 2px 2px;transition:transform .12s cubic-bezier(.3,1.6,.5,1);box-shadow:0 1px 3px #000}
+.tg-stick::after{content:'';position:absolute;top:-52%;left:50%;width:200%;aspect-ratio:1;margin-left:-100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--ac) 55%,#222)}
+.tg-stick.on{transform:rotate(0deg)}
+.gr-box{height:min(98cqh,122px);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}
+.gr-gate{position:relative;height:100%;width:min(74cqw,112px);background:linear-gradient(180deg,#4a4a50,#2a2a2e);border:3px solid #111;border-radius:10px;box-shadow:inset 0 0 0 3px #ffb300,0 3px 8px #000}
+.gr-slot{position:absolute;left:62%;top:9%;bottom:9%;width:12px;margin-left:-6px;background:#050203;border-radius:6px;box-shadow:inset 0 0 0 2px #333}
+.gr-n{position:absolute;left:10%;transform:translateY(-50%);font-size:.85rem;font-weight:900;color:#ffcc4d;font-family:ui-monospace,Menlo,monospace}
+.gr-n.act{color:#fff;text-shadow:0 0 6px #ffb300}
+.gr-knob{position:absolute;left:62%;width:34%;aspect-ratio:1;margin-left:-17%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#ff8f00 42%,#6a3600);border:3px solid #2a1600;box-shadow:0 3px 7px #000;transition:top .08s}
+.lever-box{height:min(96cqh,112px);aspect-ratio:.8;max-width:96cqw;background:linear-gradient(180deg,#a5a5ab,#66666d);border:3px solid #1b1b1b;border-radius:10px;padding:7% 0;display:flex;justify-content:center;cursor:pointer;touch-action:none;box-shadow:inset 0 0 0 4px #e6b422,inset 0 0 0 7px #1b1b1b,0 3px 8px #000;box-sizing:border-box}
+.lever-track{position:relative;width:100%;height:100%}
+.lever-slot{position:absolute;left:50%;top:4%;bottom:4%;width:15%;transform:translateX(-50%);background:#050203;border-radius:8px;box-shadow:inset 0 0 0 2px #222,inset 0 3px 6px #000}
+.lever-handle{position:absolute;left:50%;height:40%;aspect-ratio:1;width:auto;transform:translateX(-50%);background:radial-gradient(circle at 35% 28%,#ffb3b3,#e53935 38%,#7a0000 100%);border:3px solid #3b0000;border-radius:50%;box-shadow:0 4px 8px #000,inset 0 -4px 6px #0006;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:900;transition:top .15s cubic-bezier(.2,0,.2,1)}
+.lever-track.up .lever-handle{top:2%;background:radial-gradient(circle at 35% 28%,#c8ffd8,#2ecc71 38%,#0e4422 100%);border-color:#0e3a1e}
+.lever-track.up .lever-handle::after{content:'FEL'}
+.lever-track.down .lever-handle{top:58%}
+.lever-track.down .lever-handle::after{content:'LE'}
 .minisw-box{display:flex;gap:min(4cqw,10px);width:min(98cqw,176px);justify-content:center;background:#0d0509;padding:4px 6px;border-radius:8px;border:2px solid #4a293b}
 .msw{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .msw-led{width:9px;height:9px;border-radius:50%;background:#400;border:1px solid #000}
@@ -269,6 +313,7 @@ button{touch-action:manipulation}
 <body>
 <div id="offbar">Nincs kapcsolat – újracsatlakozás…</div>
 <div id="app"></div>
+<div id="verfoot">Ciróka Dreamteam · v13</div>
 <div id="toast"></div>
 <script>
 /* qrcode-generator 1.4.4 (MIT) – Kazuhiko Arase – beágyazva, hogy a QR külső CDN nélkül is működjön */
@@ -2573,7 +2618,7 @@ var qrcode = function() {
 </script>
 <script>
 /* ============================================================
-   CIRÓKA PRÓBA v12 – Firebase Realtime Database + anonim hitelesítés
+   CIRÓKA DREAMTEAM v13 – Firebase Realtime Database + anonim hitelesítés
    Változások a v4.1-hez képest: lásd a fájl végén lévő KARBANTARTÁSI JEGYZETET.
    ============================================================ */
 
@@ -2594,8 +2639,8 @@ const CFG = {
   expirePenalty: 12,
   wrongPenalty: 5,
   streakMs: 15000,      // hibasorozat időablaka
-  blackoutAt: 3,        // ennyi hiba az ablakban: a hibázó képernyője elsötétül
-  shuffleAt: 5,         // ennyi hiba az ablakban: mindenkinek átrendeződnek a kapcsolói
+  blackoutAt: 3,        // ennyi hiba az ablakban: kisebb büntetés a hibázónak (megfordulás / lefagyás / elsötétedés / tükrözés, a nehézség szerint)
+  shuffleAt: 5,         // ennyi hiba az ablakban: FŐBÜNTETÉS – mindenkinek átrendeződnek a kapcsolói
   errPenalty: 0,        // pont-levonás hibánként (0 = tiszta másodperc-pontozás; a hibák ilyenkor az egyenlőséget döntik el)
   strayPenalty: 3,      // fölösleges mozdulat (nincs hozzá utasítás)
   okBonus: 7,
@@ -2603,11 +2648,13 @@ const CFG = {
   spawn0: 5500, spawnMin: 1800, spawnStep: 450,
   levelSec: 25,         // ennyi másodpercenként nő a nehézség
   maxTeam: 8,           // legfeljebb ennyi fő lehet egy csapatban
-  eventMin: 20000, eventMax: 34000   // cirókás események közötti idő (ms)
+  eventMin: 15000, eventMax: 26000   // cirókás események közötti idő (ms)
 };
+const PLACE_PTS = [150, 105, 60];   // DreamTeam-pont az 1., 2., 3. helyért (a többiek 0)
+const diffLvl = () => clamp(+((typeof H !== 'undefined' && H && H.meta && H.meta.diff) || 2), 1, 3);
 const ONLINE_MS = 20000;  // ennyi ideig számít "online"-nak egy játékos az utolsó heartbeat után
 
-const TEAM_PALETTE = [
+const TEAM_BASE = [
   { id: 'red',    def: 'Piros Függöny',       c: '#e5533d' },
   { id: 'blue',   def: 'Kék Paraván',         c: '#4a8cf0' },
   { id: 'green',  def: 'Zöld Súgólyuk',       c: '#3fb765' },
@@ -2615,6 +2662,11 @@ const TEAM_PALETTE = [
   { id: 'purple', def: 'Lila Kelléktár',      c: '#9b59b6' },
   { id: 'white',  def: 'Fehér Színpadfény',   c: '#e0e6ed' }
 ];
+const COLOR_OV = {};   // a házigazda által választott csapatszínek (index -> #rrggbb)
+const TEAM_PALETTE = TEAM_BASE.map((b, i) => ({ id: b.id, def: b.def, base: b.c, get c() { return COLOR_OV[i] || b.c; } }));
+const TEAM_COLORS = ['#e5533d', '#ff8a3d', '#f7ec4a', '#a6e22e', '#3fb765', '#1fc8a8', '#2ee6d6', '#4fc3f7', '#4a8cf0', '#7e57c2', '#9b59b6', '#ec6fb0', '#ff5c8a', '#e0e6ed', '#b08968', '#9aa5b1'];
+const goodColor = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+function applyTeamColors(obj) { for (let i = 0; i < TEAM_PALETTE.length; i++) { const c = obj && obj[i] && obj[i].color; if (goodColor(c)) COLOR_OV[i] = c; else delete COLOR_OV[i]; } }
 
 const ROLES = [
   { n: 'Színész',  i: '', g: 'a', d: 'Kapcsolók, gombok, rázás – a színpadi mozdulatok a tieid.' },
@@ -2635,7 +2687,7 @@ const THEATER_CONTROLS = [
   { k: 'futofeny', g: 'a', t: 'slide', ic: '', ac: '#f7ec4a', l: 'Futófény', lo: 'KI', hi: 'BE' },
   { k: 'szelgep', g: 'a', t: 'slide', ic: '', ac: '#5ac8fa', l: 'Szélgép', lo: 'KI', hi: 'BE' },
   { k: 'taps', g: 'a', t: 'button', ic: '', ac: '#38b6c4', l: 'Tapsgép', n: 3 },
-  { k: 'kave', g: 'a', t: 'button', ic: '', ac: '#c98a5a', l: 'Kávéfőző', n: 1 },
+  { k: 'kave', g: 'a', t: 'toggle', ic: '', ac: '#c98a5a', l: 'Kávéfőző' },
   { k: 'fanfar', g: 'a', t: 'button', ic: '', ac: '#ffd54f', l: 'Fanfár', n: 2 },
   { k: 'muho_raza', g: 'a', t: 'shake', ic: '', ac: '#9cc7ff', l: 'Műhó-szóró' },
   { k: 'csengettyu', g: 'a', t: 'shake', ic: '', ac: '#ffcc80', l: 'Csengettyű' },
@@ -2655,6 +2707,7 @@ const THEATER_CONTROLS = [
   { k: 'retesz_fo', g: 'r', t: 'slide', ic: '', ac: '#ffa726', l: 'Főbejárat reteszzár', lo: 'ZÁRVA', hi: 'NYITVA' },
   { k: 'retesz_hatso', g: 'r', t: 'slide', ic: '', ac: '#26a69a', l: 'Hátsóbejárat reteszzár', lo: 'ZÁRVA', hi: 'NYITVA' },
   { k: 'diszletfeny', g: 'r', t: 'colorpad', ic: '', ac: '#e0e0e0', l: 'Díszletfények' },
+  { k: 'sebvalto', g: 'r', t: 'gear', ic: '', ac: '#ffb300', l: 'Sebváltó' },
   { k: 'ugyeloi', g: 'r', t: 'rocker', ic: '', ac: '#26c6da', l: 'Ügyelői pult' },
   { k: 'kamera', g: 'r', t: 'slide', ic: '', ac: '#ff7043', l: 'Kamera', lo: 'KI', hi: 'BE' },
 
@@ -2676,26 +2729,26 @@ const THEATER_CONTROLS = [
   { k: 'jelzofeny', g: 'm', t: 'button', ic: '', ac: '#4dd0e1', l: 'Jelzőfény', n: 1 },
   { k: 'ragasztopisztoly', g: 'm', t: 'rocker', pw: 1, ic: '', ac: '#ff8a50', l: 'Ragasztópisztoly' },
   { k: 'varrogep', g: 'm', t: 'rocker', pw: 1, ic: '', ac: '#f06292', l: 'Varrógép' },
-  { k: 'korfuresz', g: 'm', t: 'rocker', pw: 1, ic: '', ac: '#cfd8dc', l: 'Körfűrész' },
+  { k: 'korfuresz', g: 'm', t: 'toggle', ic: '', ac: '#cfd8dc', l: 'Körfűrész' },
   { k: 'szinszuro', g: 'm', t: 'colorpad', ic: '', ac: '#e0e0e0', l: 'Színszűrők' },
   { k: 'csatorna', g: 'm', t: 'numgrid', ic: '', ac: '#4dd0e1', l: 'Csatornaváltó' },
   { k: 'muszaki_kulcs', g: 'm', t: 'key', ic: '', ac: '#90a4ae', l: 'Műszaki kulcs' }
 ];
 const CTRL_BY_K = Object.create(null);
 THEATER_CONTROLS.forEach(c => { CTRL_BY_K[c.k] = c; });
-const CTRL_TYPES = new Set(['rocker', 'slide', 'lever', 'fader', 'hold', 'minisw', 'key', 'pot', 'code', 'word', 'button', 'shake', 'rope', 'colorpad', 'numgrid']);
+const CTRL_TYPES = new Set(['rocker', 'slide', 'lever', 'fader', 'hold', 'minisw', 'key', 'pot', 'code', 'word', 'button', 'shake', 'rope', 'colorpad', 'numgrid', 'toggle', 'gear']);
 
 const REV = {
-  win: ['A Főigazgatóság elszámolhatja a tervezett bevételt: a bemutató megmenekült!',
+  win: ['A Főigazgatóság és a társulat együtt megmentette a karácsonyt: a bevétel megvan, a Bizottságnak nincs mibe belekötnie.',
         'Óriási siker! Állótaps, a karácsonyi költségvetés egy évre biztosítva.',
-        'A társulat profin kezelte a káoszt – a premier bevétele megvan.',
+        'A társulat profin kezelte a káoszt – a premier bevétele megvan, a Rendkívüli Költségvetési Bizottság dühöng.',
         'A kritikus szerint a Mikulás volt a legjobb szereplő, a pénztár is boldog.'],
-  mid: ['A függöny leesett, de a ködgép eltakarta a bakikat – a bevétel félig megvan.',
-        'A közönség élvezte, bár nem tudták, mi a darab és mi a baki. A költségvetés megúszta.',
-        'A Mikulás bal keze az utolsó pillanatban megmozdult – a Főigazgatóság még tűri.'],
-  low: ['A próba félbeszakadt: a bevétel veszélyben, a karácsonyi költségvetést felül kell vizsgálni.',
-        'A rendező hazament. A Főigazgatóság a költségvetés felülvizsgálatát kéri.',
-        'A díszlet önállósította magát, és felmondott – a bevétel odaveszett.']
+  mid: ['A függöny leesett, de a ködgép eltakarta a bakikat – a bevétel félig megvan, a Bizottság még nem csapott le.',
+        'A közönség élvezte, bár nem tudták, mi a darab és mi a baki. A Főigazgatóság megúszta.',
+        'A Mikulás bal keze az utolsó pillanatban megmozdult – a Bizottság egyelőre vár.'],
+  low: ['A próba félbeszakadt: a Rendkívüli Költségvetési Bizottság megszavazta a karácsonyi keret megvágását.',
+        'A rendező hazament. A Főigazgatóság kétségbeesetten tárgyal a Bizottsággal.',
+        'A díszlet önállósította magát, és felmondott – a Bizottság már a számlákat írja.']
 };
 
 /* ---------- Hangok (Web Audio) ---------- */
@@ -2705,32 +2758,34 @@ const Sound = {
     if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   },
-  _osc(type, f0, f1, dur, vol) {
+  _osc(type, f0, f1, dur, vol, delay) {
     this.init(); if (!this.ctx) return;
-    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    const t = this.ctx.currentTime + (delay || 0), o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(f0, t);
     if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.linearRampToValueAtTime(0.001, t + dur);
     o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + dur);
   },
-  switchClick() {
+  // mechanikus kattanás: zajlöket (nem hangmagasság), hogy ne keveredjen a siker/hiba hangjával
+  _noise(freq, q, dur, vol, delay, kind) {
     this.init(); if (!this.ctx) return;
-    const t = this.ctx.currentTime;
-    const bSize = Math.floor(this.ctx.sampleRate * 0.025);
-    const buf = this.ctx.createBuffer(1, bSize, this.ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < bSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bSize * 0.25));
+    const t = this.ctx.currentTime + (delay || 0), n = Math.floor(this.ctx.sampleRate * dur);
+    const buf = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.25));
     const src = this.ctx.createBufferSource(); src.buffer = buf;
-    const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(2400, t); f.Q.setValueAtTime(3.5, t);
-    const g = this.ctx.createGain(); g.gain.setValueAtTime(0.35, t); g.gain.linearRampToValueAtTime(0.001, t + 0.025);
+    const f = this.ctx.createBiquadFilter(); f.type = kind || 'bandpass'; f.frequency.setValueAtTime(freq, t); f.Q.setValueAtTime(q, t);
+    const g = this.ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.linearRampToValueAtTime(0.001, t + dur);
     src.connect(f); f.connect(g); g.connect(this.ctx.destination); src.start(t);
-    this._osc('triangle', 140, 35, 0.03, 0.4);
   },
-  potTick() { this._osc('sine', 1800, 400, 0.015, 0.2); },
-  leverClunk() { this._osc('sawtooth', 120, 25, 0.14, 0.45); },
-  keyTurn() { this._osc('sine', 950, 600, 0.06, 0.25); },
-  ok() { this._osc('triangle', 523.25, 880, 0.22, 0.18); },
-  bad() { this._osc('sawtooth', 140, 60, 0.25, 0.22); },
+  switchClick() { this._noise(2600, 3.5, 0.025, 0.38, 0); this._noise(1500, 3, 0.03, 0.3, 0.045); },          // billenő: kétfázisú "kat-tak"
+  toggleClick() { this._noise(3200, 4, 0.018, 0.4, 0); this._noise(2000, 4, 0.02, 0.32, 0.03); },            // botkormány-billenő: éles "tik-tak"
+  btnClick() { this._noise(1900, 3, 0.022, 0.38, 0); this._osc('sine', 210, 120, 0.03, 0.18, 0.005); },       // gomb: egy mély-éles koppanás
+  leverClunk() { this._noise(650, 1.2, 0.07, 0.5, 0, 'lowpass'); this._noise(1800, 3, 0.02, 0.3, 0.07); },   // kar: nehéz "kacsunk"
+  keyTurn() { this._noise(1100, 5, 0.02, 0.35, 0); this._noise(1450, 5, 0.02, 0.3, 0.055); },                // kulcs: két fémes kattanás
+  gearClick() { this._noise(900, 1.5, 0.05, 0.45, 0, 'lowpass'); this._noise(2200, 4, 0.015, 0.3, 0.03); },  // sebváltó: bekattan a fokozatba
+  potTick() { this._noise(3500, 5, 0.012, 0.28, 0); },
+  ok() { this._osc('sine', 880, 880, 0.09, 0.2, 0); this._osc('sine', 1319, 1319, 0.14, 0.2, 0.1); },          // siker: két emelkedő csippanás
+  bad() { this._osc('square', 196, 150, 0.2, 0.2, 0); this._osc('square', 147, 98, 0.28, 0.2, 0.2); },        // hiba: lefelé lépő búgó
   alarm() { this._osc('square', 440, 220, 0.35, 0.12); },
   chime(i = 0) {
     const f = [523.25, 659.25, 783.99][i % 3];
@@ -2916,8 +2971,8 @@ function showLanding() {
   <div class="drape"></div>
   <div class="center">
     <div class="kicker">Ciróka Bábszínház</div>
-    <h1>Ciróka Próba v12</h1>
-    <p class="lead">DreamTeam – Az utolsó főpróba. A Főigazgatóság minden megmaradt erőforrást erre az egy darabra tett: ez a karácsonyi költségvetés egyik utolsó bevételi forrása. A próba káoszba fordul – végig tudjátok csinálni? Minden kibírt másodperc 1 pont, azonos időnél a kevesebb hiba dönt.</p>
+    <h1>Ciróka Dreamteam - a végső próba</h1>
+    <p class="lead">A Karácsonyi Kulturális Főigazgatóság és a társulat együtt küzd a karácsony megtartásáért: ez a darab a költségvetés egyik utolsó bevételi forrása. A láthatatlan ellenfél a Rendkívüli Költségvetési Bizottság, amely minden hibára lecsap. A főpróba káoszba fordul – végig tudjátok csinálni? A helyezést a kibírt másodpercek döntik el: 1. hely 150, 2. hely 105, 3. hely 60 DreamTeam-pont.</p>
     <div class="stack">
       <div id="resumebox"></div>
       <button class="btn big" id="bhost"> Házigazda (Kivetítő / Laptop)</button>
@@ -2950,7 +3005,7 @@ let H = null;
 const ROOM_WORDS = ['MANO', 'MIKI', 'GOMB', 'AJCSI', 'FENY', 'SZAN', 'BETLI', 'DIOS', 'MAKOS', 'KAKAO', 'FAGY', 'CSENG', 'PUNCS', 'DISZ', 'HOMOK', 'BOGYO', 'GYERT', 'FUST', 'SAL', 'KALAP'].filter(w => w.length >= 4);
 function newCode() { return pick(ROOM_WORDS); }   // karácsonyi szó: 4–5 betű, könnyű bemondani és beírni
 function joinUrl() { return location.href.split('?')[0].split('#')[0] + '?szoba=' + H.code; }
-const initialVal = t => (t === 'fader' || t === 'pot' || t === 'numgrid') ? 1 : (t === 'minisw' ? [false, false, false] : (t === 'colorpad' ? [false, false, false, false] : false));
+const initialVal = t => (t === 'fader' || t === 'pot' || t === 'numgrid' || t === 'gear') ? 1 : (t === 'minisw' ? [false, false, false] : (t === 'colorpad' ? [false, false, false, false] : false));
 function makeCtrl(k, pid) { return Object.assign({}, CTRL_BY_K[k], { id: k + '_' + String(pid).slice(-3), owner: pid }); }
 
 async function hostCreate() {
@@ -2966,7 +3021,7 @@ async function hostCreate() {
     if (!code) throw new Error('Nem sikerült szabad szobakódot találni.');
     const teamsObj = {};
     TEAM_PALETTE.forEach((tp, i) => { teamsObj[i] = { name: tp.def, enabled: true, status: 'lobby', mood: 100, done: 0, fails: 0 }; });
-    const meta = { hostUid: DB.uid, phase: 'lobby', durMin: 3, durSec: 0, easy: false, locked: false, paused: false, createdAt: DB.now() };
+    const meta = { hostUid: DB.uid, phase: 'lobby', durMin: 3, durSec: 0, easy: false, diff: 2, locked: false, paused: false, createdAt: DB.now() };
     await withTimeout(DB.set(`rooms/${code}`, { meta, teams: teamsObj }), 7000, 'A szoba létrehozása nem sikerült (Rules?).');
     store.set('ciroka-host', code);
     initHost(code, meta, teamsObj, {});
@@ -2980,10 +3035,11 @@ async function hostCreate() {
 
 function initHost(code, meta, teams, players) {
   if (H) stopHost();
-  H = { code, meta: Object.assign({}, meta), teams: teams || {}, players: players || {}, G: { teams: {} }, unsubs: [], loop: null, snap: null, view: 'lobby', paused: !!meta.paused, pausedAt: meta.pausedAt || 0, lobbySig: '', summaryAuto: false, snapFlush: false };
+  H = { code, meta: Object.assign({}, meta), teams: teams || {}, players: players || {}, hist: {}, G: { teams: {} }, unsubs: [], loop: null, snap: null, view: 'lobby', paused: !!meta.paused, pausedAt: meta.pausedAt || 0, lobbySig: '', summaryAuto: false, snapFlush: false };
   WL.acquire();
   H.unsubs.push(DB.on(`rooms/${code}/players`, v => { H.players = v || {}; renderLobbyTeams(); }));
-  H.unsubs.push(DB.on(`rooms/${code}/teams`, v => { if (v) H.teams = v; renderLobbyTeams(); }));
+  H.unsubs.push(DB.on(`rooms/${code}/teams`, v => { if (v) { H.teams = v; applyTeamColors(v); } renderLobbyTeams(); }));
+  H.unsubs.push(DB.on(`rooms/${code}/hist`, v => { H.hist = v || {}; H.lobbySig = ''; renderLobbyTeams(); }));
   H.unsubs.push(DB.onAdd(`rooms/${code}/actions`, (k, a) => hostAction(k, a)));
   H.unsubs.push(DB.onConnected(c => setOffline(!c)));
   H.loop = setInterval(tick, 250);
@@ -3071,7 +3127,7 @@ function buildHostLobby() {
   <div class="hl">
     <div class="hl-header">
       <div>
-        <div class="kicker">Ciróka Főpróba Irányítópult</div>
+        <div class="kicker">Ciróka Dreamteam – irányítópult</div>
         <h1>Szobakód: <span style="color:var(--gold);font-family:Georgia,serif">${esc(H.code)}</span></h1>
         <div class="hl-url">Csatlakozás: <b>${esc(url)}</b></div>
       </div>
@@ -3084,6 +3140,7 @@ function buildHostLobby() {
         <input type="number" id="odur_s" min="0" max="59" value="${H.meta.durSec || 0}" style="width:65px"> mp
       </label>
       <label style="color:var(--mut)"><input type="checkbox" id="oeasy"> Könnyű mód (kiírja kinek szól)</label>
+      <label> Nehézség: <select id="odiff"><option value="1">1 – átrendezés + megfordulás</option><option value="2">2 – + lefagyás</option><option value="3">3 – + elsötétedés, tükrözés</option></select></label>
       <label style="color:var(--mut)"><input type="checkbox" id="olock"> Belépés zárolva</label>
       <button class="btn big grow" id="bstart_all">▶ Mindenki próbája indul!</button>
       <button class="btn ghost" id="blive"> Élő nézet</button>
@@ -3097,8 +3154,10 @@ function buildHostLobby() {
       <div class="tcard" id="tcard${i}" style="--tc:${tp.c}">
         <div class="tcard-head">
           <input class="tcard-name" data-team="${i}" maxlength="24" placeholder="Csapat neve">
+          <button class="tcard-col" data-col="${i}" title="Csapatszín választása"></button>
           <label class="tcard-toggle"><input type="checkbox" data-tgl="${i}"> Aktív</label>
         </div>
+        <div class="colpick" id="colpick${i}" hidden>${TEAM_COLORS.map(c => `<button data-pick="${i}" data-c="${c}" style="background:${c}" title="${c}"></button>`).join('')}</div>
         <div class="tcard-meta" id="tmeta${i}"></div>
         <div class="chips" id="tchips${i}"></div>
         <div class="tcard-act"><div id="tscore${i}"></div><button class="btn sm" id="tbtn${i}" data-start="${i}"></button></div>
@@ -3106,6 +3165,8 @@ function buildHostLobby() {
     </div>
   </div>`;
   $('#oeasy').checked = !!H.meta.easy;
+  $('#odiff').value = String(clamp(+H.meta.diff || 2, 1, 3));
+  $('#odiff').addEventListener('change', e => saveMeta({ diff: +e.target.value }));
   $('#olock').checked = !!H.meta.locked;
   $('#odur_m').addEventListener('change', saveDuration);
   $('#odur_s').addEventListener('change', saveDuration);
@@ -3120,7 +3181,9 @@ function buildHostLobby() {
   const cards = $('#hteam_cards');
   cards.addEventListener('click', e => {
     const kick = e.target.closest('[data-kick]'); if (kick) { kickPlayer(kick.dataset.kick); return; }
-    const st = e.target.closest('[data-start]'); if (st && !st.disabled) startTeams([+st.dataset.start]);
+    const st = e.target.closest('[data-start]'); if (st && !st.disabled) { startTeams([+st.dataset.start]); return; }
+    const cb = e.target.closest('[data-col]'); if (cb) { const p = $('#colpick' + cb.dataset.col); p.hidden = !p.hidden; return; }
+    const pk = e.target.closest('[data-pick]'); if (pk) { const i = +pk.dataset.pick; DB.update(`rooms/${H.code}/teams/${i}`, { color: pk.dataset.c }); if (H.teams[i]) H.teams[i].color = pk.dataset.c; applyTeamColors(H.teams); H.lobbySig = ''; renderLobbyTeams(); $('#colpick' + i).hidden = true; }
   });
   cards.addEventListener('change', e => {
     const t = e.target;
@@ -3145,17 +3208,18 @@ function renderLobbyTeams() {
   if (!H || H.view !== 'lobby' || !$('#hteam_cards')) return;
   const now = DB.now();
   const sig = JSON.stringify([
-    TEAM_PALETTE.map((_, i) => { const tm = H.teams[i] || {}; const T = H.G.teams[i]; return [tm.name || '', tm.enabled !== false, tm.status || '', tm.score == null ? null : tm.score, T ? T.status : '']; }),
+    TEAM_PALETTE.map((_, i) => { const tm = H.teams[i] || {}; const T = H.G.teams[i]; return [tm.name || '', tm.enabled !== false, tm.status || '', tm.score == null ? null : tm.score, tm.place || 0, tm.color || '', T ? T.status : '']; }),
     TEAM_PALETTE.map((_, i) => membersOf(i).map(p => [p.id, p.name, isOnline(p, now)])),
     !!H.meta.locked, !!H.paused, Object.keys(H.G.teams).length
   ]);
   if (sig === H.lobbySig) return;
   H.lobbySig = sig;
   const opts = TEAM_PALETTE.map((tp, j) => `<option value="${j}">${esc((H.teams[j] && H.teams[j].name) || tp.def)}</option>`).join('');
+  const RES = {}; collectResults().forEach(r => { RES[r.t] = r; });
   TEAM_PALETTE.forEach((tp, i) => {
     const tm = H.teams[i] || {}, T = H.G.teams[i], enabled = tm.enabled !== false;
     const mem = membersOf(i), on = mem.filter(p => isOnline(p, now)).length;
-    const card = $('#tcard' + i); card.classList.toggle('disabled', !enabled);
+    const card = $('#tcard' + i); card.classList.toggle('disabled', !enabled); card.style.setProperty('--tc', tp.c);
     const inp = card.querySelector('.tcard-name');
     if (document.activeElement !== inp) inp.value = tm.name || tp.def;
     inp.disabled = !enabled;
@@ -3163,7 +3227,7 @@ function renderLobbyTeams() {
     $('#tmeta' + i).innerHTML = `Tagok: <b>${mem.length} fő</b> (${on} online)` + (on > CFG.maxTeam ? ` <span style="color:var(--bad)"> legfeljebb ${CFG.maxTeam} fő indulhat</span>` : (on < 2 ? ' · indításhoz legalább 2 online kell' : ''));
     $('#tchips' + i).innerHTML = mem.map(p => `<span class="chip ${isOnline(p, now) ? '' : 'off'}"><i class="dot"></i>${esc(p.name)}<select class="chipmv" data-move="${esc(p.id)}" title="Áthelyezés másik csapatba"><option value="">⇄</option>${opts}</select><button class="chipx" data-kick="${esc(p.id)}" title="Eltávolítás">✕</button></span>`).join('') || '<em style="color:var(--mut)">Még senki sem csatlakozott</em>';
     const done = (T && T.status === 'ended') || tm.status === 'ended';
-    $('#tscore' + i).innerHTML = done && tm.score != null ? `<div class="tcard-score"> ${esc(tm.score)} pont<small style="display:block;font-size:.7rem;color:var(--mut)">${esc(tm.surv || 0)} mp · ${esc(tm.fails || 0)} hiba</small></div>` : '';
+    $('#tscore' + i).innerHTML = done && tm.score != null ? `<div class="tcard-score">${RES[i] ? esc(RES[i].place) + '. hely · ' + esc(RES[i].pts) + ' pont' : esc(tm.surv || 0) + ' mp'}<small style="display:block;font-size:.7rem;color:var(--mut)">${fmt((+tm.surv || 0) * 1000)} · ${esc(tm.fails || 0)} hiba · ${accPct(tm)}%</small></div>${histHTML((H.hist || {})[i])}` : '';
     const btn = $('#tbtn' + i), playing = T && T.status === 'playing';
     btn.textContent = playing ? 'Próba fut…' : (done ? ' Újrapróbálás' : '▶ Egyéni próba');
     btn.disabled = !canStart(i);
@@ -3302,7 +3366,7 @@ const INSTR_TXT = {
   mikro: { x: 'Az igazgató beszélni készül! Told {pos} állásba: {L}!' },
 
   taps: { x: 'Kell a taps a hangpulton! Nyomd meg {n}×: {L}!' },
-  kave: { x: 'Álmos az igazgató! Nyomd meg: {L}!' },
+  kave: { on: 'Álmos az igazgató! Kapcsold BE: {L}!', off: 'Kihűlt a kávé! Kapcsold KI: {L}!' },
   fanfar: { x: 'Bevonul a király! Nyomd meg {n}×: {L}!' },
   jelzofeny: { x: 'Jelezz a színfalak mögül! Nyomd meg: {L}!' },
 
@@ -3337,6 +3401,7 @@ const INSTR_TXT = {
   reflektor_pot: { x: 'Életlen a reflektor! Állítsd: {L} → {n}!' },
   jelero: { x: 'Szakad a rádiókapcsolat! Állítsd: {L} → {n}!' },
 
+  sebvalto: { x: 'Meredek kanyar! Told {gp} fokozatba: {L}!' },
   szinszuro: { x: 'Hangulatvilágítás! Kapcsold {v} a {col} gombot: {L}!' },
   diszletfeny: { x: 'A díszlet színt vált! Kapcsold {v} a {col} gombot: {L}!' },
   csatorna: { x: 'Rossz csatornán szól a rádió! Állítsd: {L} → {n}!' },
@@ -3348,12 +3413,13 @@ const INSTR_TXT = {
 const COLOR_NAMES = ['PIROS', 'KÉK', 'ZÖLD', 'SÁRGA'], COLOR_HEX = ['#e53935', '#1e88e5', '#43a047', '#fdd835'];
 function instrText(c, target) {
   const L = c.l.toUpperCase(), t = own(INSTR_TXT, c.k) ? INSTR_TXT[c.k] : {};
-  let s = (c.t === 'rocker' || c.t === 'lever' || c.t === 'key') ? (target ? t.on : t.off) : t.x;
+  let s = (c.t === 'rocker' || c.t === 'toggle' || c.t === 'lever' || c.t === 'key') ? (target ? t.on : t.off) : t.x;
   if (!s) s = 'Használd: {L}!';
   const n = (c.t === 'button') ? target : target;
   return s.replace('{L}', L)
     .replace('{pos}', c.t === 'slide' ? (target ? c.hi : c.lo) : '')
     .replace('{n}', (c.t === 'fader' || c.t === 'pot' || c.t === 'button' || c.t === 'numgrid') ? n : '')
+    .replace('{gp}', c.t === 'gear' ? (target === 1 ? 'R (hátramenet)' : (target - 1) + '-es') : '')
     .replace('{col}', c.t === 'colorpad' ? COLOR_NAMES[target.idx] : '')
     .replace('{v}', c.t === 'colorpad' ? (target.val ? 'BE' : 'KI') : '')
     .replace('{i}', c.t === 'minisw' ? ['az 1.', 'a 2.', 'a 3.'][target.idx] : '')
@@ -3396,8 +3462,8 @@ function spawnInto(T, t, now, el, force) {
     const st = T.state[c.id];
     if (c.t === 'code' && (T.lastType === 'code' || Math.random() > 0.3)) continue;   // a számbeíró ritka vendég
     let target, text;
-    if (c.t === 'rocker' || c.t === 'lever' || c.t === 'key' || c.t === 'slide') target = !st;
-    else if (c.t === 'fader' || c.t === 'pot') { do { target = rnd(1, 5); } while (target === st); }
+    if (c.t === 'rocker' || c.t === 'toggle' || c.t === 'lever' || c.t === 'key' || c.t === 'slide') target = !st;
+    else if (c.t === 'fader' || c.t === 'pot' || c.t === 'gear') { do { target = rnd(1, 5); } while (target === st); }
     else if (c.t === 'numgrid') { do { target = rnd(1, 4); } while (target === st); }
     else if (c.t === 'colorpad') { const idx = rnd(0, 3); target = { idx, val: !st[idx] }; }
     else if (c.t === 'button') target = c.n || 1;
@@ -3426,87 +3492,84 @@ function extendInstr(T, t, pred, ms) {
 }
 
 /* ---- cirókás események ---- */
-function shuffleTeam(T, t, now, byErrors) {
-  const base = `rooms/${H.code}`;
-  liveIds(T).forEach(pid => {
-    const layout = rnd(1, 99999);
-    T.fx[pid] = Object.assign(T.fx[pid] || {}, { layout, layoutAt: now });
-    DB.update(`${base}/fx/${pid}`, { layout, layoutAt: now });
-  });
-  const text = 'A díszlet átrendeződött!', sub = 'Mindenkinek ugyanazok a kapcsolói, csak máshol vannak' + (byErrors ? ' (hibasorozat)' : '');
-  T.lastEvent = { text, at: now };
-  DB.update(`${base}/teams/${t}`, { event: { text, sub, at: now } });
-  logT(T, 'ev', ' ' + text);
-  showBanner(t, text, sub);
-  snd('alarm');
-}
-function blackoutPlayer(T, t, now, pid) {
-  const wn = T.names[pid] || '?';
-  DB.update(`rooms/${H.code}/fx/${pid}`, { blackoutUntil: now + 5000 });
-  extendInstr(T, t, i => i.reader === pid || i.owner === pid, 5000);
-  const text = 'A súgó elfelejtette a szöveget!', sub = `${wn} képernyője elsötétült (hibasorozat)`;
+function fxSet(T, pid, part) { T.fx[pid] = Object.assign(T.fx[pid] || {}, part); DB.update(`rooms/${H.code}/fx/${pid}`, part); }
+function announce(T, t, now, text, sub, quiet) {
   T.lastEvent = { text, at: now };
   DB.update(`rooms/${H.code}/teams/${t}`, { event: { text, sub, at: now } });
-  logT(T, 'ev', ' ' + sub);
-  showBanner(t, text, sub);
-  snd('alarm');
+  logT(T, 'ev', ' ' + text); showBanner(t, text, sub);
+  if (!quiet) snd('alarm');
 }
+function freezeCtl(T, t, c, ms) {
+  const until = DB.now() + ms;
+  ((T.fx[c.owner] = T.fx[c.owner] || {}).freeze = T.fx[c.owner].freeze || {})[c.id] = until;
+  DB.set(`rooms/${H.code}/fx/${c.owner}/freeze/${c.id}`, until);
+  extendInstr(T, t, i => i.ctrl === c.id, ms);
+}
+function blackoutPlayer(T, t, now, pid, ms) {
+  ms = ms || 3000;
+  const wn = T.names[pid] || '?';
+  fxSet(T, pid, { blackoutUntil: now + ms });
+  extendInstr(T, t, i => i.reader === pid || i.owner === pid, ms);
+  announce(T, t, now, 'A súgó elfelejtette a szöveget!', `${wn} képernyője elsötétült`);
+}
+// hibasorozat első foka: a nehézség szerint más-más kellemetlenség a hibázónak
+function minorPenalty(T, t, now, pid) {
+  const lvl = diffLvl(), wn = T.names[pid] || '?';
+  const opts = ['flip']; if (lvl >= 2) opts.push('freeze'); if (lvl >= 3) opts.push('dark', 'mirror');
+  const kind = pick(opts);
+  if (kind === 'flip') { fxSet(T, pid, { flipUntil: now + 4000 }); announce(T, t, now, 'A báb nem arra néz!', `${wn} képernyője megfordult (hibasorozat)`); }
+  else if (kind === 'freeze') { const c = pick(T.ctrlList.filter(x => x.owner === pid)); if (!c) return; freezeCtl(T, t, c, 4000); announce(T, t, now, 'Lefagyott a panel!', `${wn}: ${c.l} 4 mp-ig nem mozdul (hibasorozat)`); }
+  else if (kind === 'dark') blackoutPlayer(T, t, now, pid, 3000);
+  else { fxSet(T, pid, { mirrorUntil: now + 5000 }); announce(T, t, now, 'Tükörkép a színpadon!', `${wn} képernyője tükröződik (hibasorozat)`); }
+}
+// főbüntetés: mindenkinek átrendeződik a panelja (ugyanazok a kapcsolók, csak máshol)
+function shuffleTeam(T, t, now) {
+  liveIds(T).forEach(pid => fxSet(T, pid, { layout: rnd(1, 99999), layoutAt: now }));
+  announce(T, t, now, 'A díszlet átrendeződött!', 'Mindenkinek ugyanazok a kapcsolói, csak máshol vannak (hibasorozat)');
+}
+// önállóan érkező, rövid havária: nem büntetés, csak egy kis zűr (1-2 mp)
 function runEvent(T, t, now) {
   const live = liveIds(T);
   if (live.length < 2) return;
-  const base = `rooms/${H.code}`;
-  const ev = pick(live.length >= 3 ? ['reroute', 'shuffle', 'freeze', 'flip', 'burst'] : ['shuffle', 'freeze', 'flip', 'burst']);
-  const who = pick(live), wn = T.names[who] || '?';
-  let text = '', sub = '';
-  if (ev === 'shuffle') { shuffleTeam(T, t, now, false); return; }
-  if (ev === 'reroute') {
-    text = 'A rendező megint mást mondott!'; sub = 'Az utasítások új gazdához kerültek';
+  const lvl = diffLvl(), base = `rooms/${H.code}`;
+  const pool = ['spark', 'spark']; if (live.length >= 3) pool.push('reroute'); if (lvl >= 2) pool.push('freeze', 'flicker'); if (lvl >= 3) pool.push('flip', 'dark');
+  const ev = pick(pool), who = pick(live), wn = T.names[who] || '?';
+  const mine = T.ctrlList.filter(c => c.owner === who);
+  if (ev === 'spark' && mine.length) { const c = pick(mine); fxSet(T, who, { sparkCtl: c.id, sparkUntil: now + 2500 }); announce(T, t, now, 'Szikrázik a pult!', `${wn}: ${c.l} szikrázik – de még működik`, true); }
+  else if (ev === 'reroute') {
     const used = new Set();
     Object.entries(T.instr).forEach(([id, i]) => {
       const opts = live.filter(p => p !== i.owner && p !== i.reader && !used.has(p));
       if (opts.length) { i.reader = pick(opts); used.add(i.reader); DB.set(`${base}/instr/${t}/${id}/reader`, i.reader); }
     });
-  } else if (ev === 'freeze') {
-    const mine = T.ctrlList.filter(c => live.includes(c.owner));
-    const c = pick(mine);
-    text = 'A Mikulás bal keze nem mozog!'; sub = `${c.l} lefagyott (${T.names[c.owner] || '?'})`;
-    const until = now + 9000;
-    ((T.fx[c.owner] = T.fx[c.owner] || {}).freeze = T.fx[c.owner].freeze || {})[c.id] = until;
-    DB.set(`${base}/fx/${c.owner}/freeze/${c.id}`, until);
-    extendInstr(T, t, i => i.ctrl === c.id, 9000);
-  } else if (ev === 'flip') {
-    text = 'A báb nem arra néz!'; sub = `${wn} képernyője megfordult`;
-    DB.update(`${base}/fx/${who}`, { flipUntil: now + 12000 });
-  } else {
-    text = 'A harmadik jelenetből hiányzik a takarás!'; sub = 'Rohanás! Új utasítások érkeznek';
-    for (let k = 0; k < 3; k++) spawnInto(T, t, now, 99999, true);
-  }
-  T.lastEvent = { text, at: now };
-  DB.update(`${base}/teams/${t}`, { event: { text, sub, at: now } });
-  logT(T, 'ev', ' ' + text);
-  showBanner(t, text, sub);
-  snd('alarm');
+    announce(T, t, now, 'A rendező megint mást mondott!', 'Az utasítások új gazdához kerültek');
+  } else if (ev === 'freeze' && mine.length) { const c = pick(mine); freezeCtl(T, t, c, 2000); announce(T, t, now, 'Egy pillanatra lefagyott a panel!', `${wn}: ${c.l} 2 mp-re`, true); }
+  else if (ev === 'flicker') { fxSet(T, who, { flickerUntil: now + 1500 }); announce(T, t, now, 'Remeg a világítás!', `${wn} képernyője villog`, true); }
+  else if (ev === 'flip') { fxSet(T, who, { flipUntil: now + 2000 }); announce(T, t, now, 'A báb nem arra néz!', `${wn} képernyője 2 mp-re megfordul`, true); }
+  else if (ev === 'dark') blackoutPlayer(T, t, now, who, 1500);
 }
 
 /* ---- akciók ---- */
-function complete(T, t, id) {
+function complete(T, t, id, pid) {
   const i = T.instr[id]; if (!i) return;
   const c = T.ctrlMap[i.ctrl];
   delete T.instr[id];
+  const nowD = DB.now(); (T.lastDone = T.lastDone || {})[c.id] = nowD;
+  new Set([i.owner, i.reader, pid]).forEach(p => { if (p && T.ids.includes(p)) fxSet(T, p, { okAt: nowD }); });
   DB.remove(`rooms/${H.code}/instr/${t}/${id}`);
   T.done++; T.mood = Math.min(100, T.mood + CFG.okBonus); T.dirty = true;
-  snd('ok');
   logT(T, 'ok', `✔ ${c.l}`);
 }
 function penalty(T, amount, txt, pid, t) {
-  T.mood -= amount; T.fails++; T.dirty = true; snd('bad'); logT(T, 'bad', txt);
+  T.mood -= amount; T.fails++; T.dirty = true; logT(T, 'bad', txt);
+  if (pid && T.ids.includes(pid)) fxSet(T, pid, { badAt: DB.now() });
   if (t == null || T.status !== 'playing') return;
   // hibasorozat: 3 hiba 15 mp-en belül → a hibázó képernyője elsötétül; 5 hiba → mindenkinek átrendeződnek a kapcsolói
   const now = DB.now();
   T.errTimes = toArr(T.errTimes).filter(x => now - x < CFG.streakMs); T.errTimes.push(now);
   const n = T.errTimes.length;
-  if (n >= CFG.shuffleAt) { T.errTimes = []; shuffleTeam(T, t, now, true); }
-  else if (n === CFG.blackoutAt) { const who = (pid && T.ids.includes(pid)) ? pid : pick(liveIds(T)); if (who) blackoutPlayer(T, t, now, who); }
+  if (n >= CFG.shuffleAt) { T.errTimes = []; shuffleTeam(T, t, now); }
+  else if (n === CFG.blackoutAt) { const who = (pid && T.ids.includes(pid)) ? pid : pick(liveIds(T)); if (who) minorPenalty(T, t, now, who); }
 }
 function logT(T, kind, txt) { T.log.push({ k: kind, t: txt }); if (T.log.length > 6) T.log.shift(); T.logV++; }
 
@@ -3531,41 +3594,43 @@ function hostAction(k, a) {
   // fölösleges mozdulat: nincs hozzá utasítás (és épp most sem járt le) – 2 mp-ig csak egyszer büntet
   const stray = () => {
     if (inst) return;
+    if (now - ((T.lastDone || {})[c.id] || 0) < 1500) return;   // a sikeres mozdulat utáni dupla esemény nem hiba
     if (now - (T.lastExp[c.id] || 0) < 2500) return;
     if (now - (T.strayAt[c.id] || 0) < 2000) return;
     T.strayAt[c.id] = now;
     penalty(T, CFG.strayPenalty, `✖ Fölösleges: ${c.l}`, a.pid, t);
   };
 
-  if (c.t === 'rocker' || c.t === 'lever' || c.t === 'key' || c.t === 'slide') {
+  if (c.t === 'rocker' || c.t === 'toggle' || c.t === 'lever' || c.t === 'key' || c.t === 'slide') {
+    if (!inst && T.state[c.id] === !!a.v) return;   // nem változott az állás: nem hiba
     T.state[c.id] = !!a.v; reflect();
-    if (inst) { if (inst.target === T.state[c.id]) complete(T, t, id); } else stray();
-  } else if (c.t === 'fader' || c.t === 'pot' || c.t === 'numgrid') {
+    if (inst) { if (inst.target === T.state[c.id]) complete(T, t, id, a.pid); } else stray();
+  } else if (c.t === 'fader' || c.t === 'pot' || c.t === 'numgrid' || c.t === 'gear') {
     const val = clamp(Math.round(Number(a.v)) || 1, 1, c.t === 'numgrid' ? 4 : 5);
     T.state[c.id] = val; reflect();
-    if (inst) { if (inst.target === val) complete(T, t, id); } else stray();
+    if (inst) { if (inst.target === val) complete(T, t, id, a.pid); } else stray();
   } else if (c.t === 'minisw') {
     const v = a.v;
     if (!v || !(v.idx >= 0 && v.idx <= 2) || typeof v.val !== 'boolean') return;
     if (!Array.isArray(T.state[c.id])) T.state[c.id] = [false, false, false];
     T.state[c.id][v.idx] = v.val; reflect();
-    if (inst) { if (inst.target.idx === v.idx && inst.target.val === v.val) complete(T, t, id); } else stray();
+    if (inst) { if (inst.target.idx === v.idx && inst.target.val === v.val) complete(T, t, id, a.pid); } else stray();
   } else if (c.t === 'colorpad') {
     const v = a.v;
     if (!v || !(v.idx >= 0 && v.idx <= 3) || typeof v.val !== 'boolean') return;
     if (!Array.isArray(T.state[c.id])) T.state[c.id] = [false, false, false, false];
     T.state[c.id][v.idx] = v.val; reflect();
-    if (inst) { if (inst.target.idx === v.idx && inst.target.val === v.val) complete(T, t, id); } else stray();
+    if (inst) { if (inst.target.idx === v.idx && inst.target.val === v.val) complete(T, t, id, a.pid); } else stray();
   } else if (c.t === 'hold' || c.t === 'shake' || c.t === 'rope') {
-    if (inst) { if (inst.target === a.v) complete(T, t, id); } else stray();
+    if (inst) { if (inst.target === a.v) complete(T, t, id, a.pid); } else stray();
   } else if (c.t === 'button') {
     if (!inst) { stray(); return; }
     if (now - inst.lastPress > 3000) inst.presses = 0;
     inst.presses++; inst.lastPress = now;
-    if (inst.presses >= inst.target) complete(T, t, id);
+    if (inst.presses >= inst.target) complete(T, t, id, a.pid);
   } else if (c.t === 'code' || c.t === 'word') {
     if (!inst) { stray(); return; }
-    if (String(a.v) === String(inst.target)) complete(T, t, id);
+    if (String(a.v) === String(inst.target)) complete(T, t, id, a.pid);
     else penalty(T, CFG.wrongPenalty, c.t === 'word' ? `✖ Rossz szó: ${c.l}` : `✖ Hibás kód: ${c.l}`, a.pid, t);
   }
 }
@@ -3576,7 +3641,7 @@ function endTeam(t, full, now) {
   T.status = 'ended'; T.full = full;
   T.surv = Math.floor(Math.min(now - T.startTime, T.durMs) / 1000);
   T.mood = Math.max(0, T.mood);
-  T.score = Math.max(0, T.surv - T.fails * CFG.errPenalty);   // 1 pont / teljesített másodperc; opcionális hibalevonás
+  T.score = T.surv;   // a helyezést a kibírt másodpercek döntik el; a DreamTeam-pontot a helyezés adja (assignPlaces)
   T.review = pick(full ? REV.win : (T.surv > T.durMs / 2000 ? REV.mid : REV.low));
   T.instr = {};
   const up = {};
@@ -3587,7 +3652,9 @@ function endTeam(t, full, now) {
   DB.update(`rooms/${H.code}`, up);
   logT(T, full ? 'ok' : 'bad', full ? ' Sikeres próbafolyamat!' : ' A bemutató elmarad.');
   H.snapFlush = true;
-  showBanner(t, full ? 'Megvolt a bemutató!' : 'Megbukott a próba!', `${T.surv} mp · ${T.fails} hiba · ${T.score} pont`);
+  DB.set(`rooms/${H.code}/hist/${t}/h${now}`, { ts: now, surv: T.surv, done: T.done, fails: T.fails });
+  assignPlaces();
+  showBanner(t, full ? 'Megvolt a bemutató!' : 'Megbukott a próba!', `${T.surv} mp · ${T.fails} hiba`);
 }
 
 function tick() {
@@ -3638,7 +3705,7 @@ function buildHostGame() {
   app.innerHTML = `
   <div class="hg">
     <div class="hgh">
-      <div class="hgt"> Ciróka Próba · <span style="color:var(--mut)">${esc(H.code)}</span></div>
+      <div class="hgt"> Ciróka Dreamteam · <span style="color:var(--mut)">${esc(H.code)}</span></div>
       <div class="hclock" id="hclock">--:--</div>
       <div class="hgb">
         <button class="btn sm ghost" id="bpause"> Szünet</button>
@@ -3657,10 +3724,11 @@ function buildHostGame() {
     </div>
     <div class="hbanner" id="hbanner"></div>
     <div class="hcount" id="hcount"></div>
-    <div class="hpause" id="hpause"> SZÜNET<small>A rendező leállította a jelenetet…</small></div>
+    <div class="hpause" id="hpause"> SZÜNET<small>A rendező leállította a jelenetet…</small><button class="btn big" id="bresume">▶ Folytatás</button></div>
   </div>`;
   $('#bback_lobby').addEventListener('click', buildHostLobby);
   $('#bpause').addEventListener('click', togglePause);
+  $('#bresume').addEventListener('click', togglePause);
   updateHostGame(H.paused ? H.pausedAt : DB.now());
 }
 
@@ -3681,7 +3749,7 @@ function updateHostGame(now) {
     const card = $('#tc' + t); if (!card) return;
     const m = clamp(T.mood, 0, 100);
     setText($('#tn' + t), (H.teams[t] && H.teams[t].name) || TEAM_PALETTE[t].def);
-    setText($('#tt' + t), T.status === 'ended' ? ' ' + T.score + ' p' : (now < T.startTime ? 'indul…' : fmt(T.startTime + T.durMs - now)));
+    setText($('#tt' + t), T.status === 'ended' ? ' ' + T.surv + ' mp' : (now < T.startTime ? 'indul…' : fmt(T.startTime + T.durMs - now)));
     const mi = $('#hm' + t); const w = m + '%'; if (mi.style.width !== w) { mi.style.width = w; mi.style.setProperty('background-size', (10000 / Math.max(m, 1)) + '% 100%'); }
     setText($('#hd' + t), '✔ ' + T.done); setText($('#hf' + t), '✖ ' + T.fails);
     setText($('#hs' + t), T.status === 'ended' ? (T.full ? ' megvolt' : ' megbukott') : ' ' + Math.max(0, Math.floor((now - T.startTime) / 1000)) + ' mp');
@@ -3721,12 +3789,23 @@ function ensureModal() {
   if (!m) { m = document.createElement('div'); m.id = 'summary_modal'; m.className = 'modal'; m.innerHTML = '<div class="modal-box" id="summary_content"></div>'; document.body.appendChild(m); }
   return m;
 }
-const rankCmp = (a, b) => ((+b.score || 0) - (+a.score || 0)) || ((+b.surv || 0) - (+a.surv || 0)) || ((+a.fails || 0) - (+b.fails || 0));   // több másodperc, egyenlőségnél kevesebb hiba
+const accOf = r => { const d = +r.done || 0, f = +r.fails || 0; return d + f ? d / (d + f) : 0; };
+// sorrend: 1. kibírt másodpercek (a teljes idő = siker), 2. pontosság (jó / (jó + hiba)), 3. kevesebb hiba, 4. több végrehajtott feladat
+const rankCmp = (a, b) => ((+b.surv || 0) - (+a.surv || 0)) || (accOf(b) - accOf(a)) || ((+a.fails || 0) - (+b.fails || 0)) || ((+b.done || 0) - (+a.done || 0));
+const accPct = r => Math.round(accOf(r) * 100);
+function withPlaces(list) { return list.map(r => { const place = 1 + list.filter(o => rankCmp(o, r) < 0).length; return Object.assign({}, r, { place, pts: PLACE_PTS[place - 1] || 0 }); }); }
+function assignPlaces() { collectResults().forEach(r => { DB.update(`rooms/${H.code}/teams/${r.t}`, { place: r.place, pts: r.pts }); }); }
+function histHTML(obj) {
+  const arr = Object.values(obj || {}).filter(x => x && x.ts).sort((a, b) => b.ts - a.ts).slice(1);   // az utolsó eredmény alatt a korábbiak
+  if (!arr.length) return '';
+  const f = ts => new Date(ts).toLocaleString('hu-HU', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  return `<details class="hist"><summary title="Korábbi eredmények">▣</summary><ul>${arr.map(x => `<li><b>${esc(f(x.ts))}</b> · ${fmt((+x.surv || 0) * 1000)} · ${esc(+x.fails || 0)} hiba · ${accPct(x)}%</li>`).join('')}</ul></details>`;
+}
 function collectResults() {
   const out = {};
   Object.keys(H.teams || {}).forEach(t => { const tm = H.teams[t]; if (tm && tm.score != null) out[t] = Object.assign({ t: +t }, tm); });
   Object.keys(H.G.teams).forEach(t => { const T = H.G.teams[t]; if (T.status === 'ended') out[t] = Object.assign({}, out[t], { t: +t, name: (H.teams[t] && H.teams[t].name) || TEAM_PALETTE[t].def, score: T.score, done: T.done, fails: T.fails, surv: T.surv, review: T.review }); });
-  return Object.values(out).sort(rankCmp);
+  return withPlaces(Object.values(out).sort(rankCmp));
 }
 function showSummaryModal() {
   const modal = ensureModal(), box = $('#summary_content');
@@ -3736,10 +3815,10 @@ function showSummaryModal() {
     ${list.length ? list.map((tm, idx) => {
       const col = TEAM_PALETTE[tm.t] ? TEAM_PALETTE[tm.t].c : '#888';
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 18px;background:var(--p2);border-left:8px solid ${col};border-radius:10px;margin-bottom:10px">
-        <div><b style="font-size:1.4rem;color:${col}">${idx + 1}. ${esc(tm.name)}</b>
-          <div style="color:var(--mut);font-size:.9rem">Teljesített idő: <b>${fmt((+tm.surv || 0) * 1000)}</b> (${esc(tm.surv || 0)} mp) | Hibák: <b>${esc(tm.fails || 0)}</b>${CFG.errPenalty ? ' (−' + esc((tm.fails || 0) * CFG.errPenalty) + ' pont)' : ''} | Végrehajtott: ${esc(tm.done || 0)}${idx > 0 && list[idx - 1].score === tm.score && list[idx - 1].surv === tm.surv ? ' | <span style="color:var(--gold)">azonos idő – a kevesebb hiba döntött</span>' : ''}</div>
+        <div><b style="font-size:1.4rem;color:${col}">${esc(tm.place)}. hely – ${esc(tm.name)}</b>
+          <div style="color:var(--mut);font-size:.9rem">Kibírt idő: <b>${fmt((+tm.surv || 0) * 1000)}</b> (${esc(tm.surv || 0)} mp) | Hibák: <b>${esc(tm.fails || 0)}</b> | Végrehajtott: ${esc(tm.done || 0)} | Pontosság: <b>${accPct(tm)}%</b></div>
           <em style="color:var(--cream);font-size:.95rem">„${esc(tm.review || '')}”</em></div>
-        <div style="font-family:Georgia,serif;font-size:2.8rem;color:var(--gold);text-align:right">${esc(tm.score)}<small style="display:block;font-size:.9rem;color:var(--mut)">pont</small></div></div>`;
+        <div style="font-family:Georgia,serif;font-size:2.8rem;color:var(--gold);text-align:right">${esc(tm.pts)}<small style="display:block;font-size:.9rem;color:var(--mut)">DreamTeam-pont</small></div></div>`;
     }).join('') : '<p style="color:var(--mut)">Még egyetlen csapat sem fejezte be a próbát.</p>'}
     <div style="text-align:right;margin-top:20px"><button class="btn" id="bclosesum">Bezárás</button></div>`;
   $('#bclosesum').addEventListener('click', () => modal.classList.remove('on'));
@@ -3750,7 +3829,7 @@ async function archiveCurrentRun() {
   if (!confirm('Archiválod az eredményeket, és új körhöz visszaállítod a csapatokat? (A játékosok bent maradnak.)')) return;
   const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
   try {
-    await DB.set(`rooms/${H.code}/archives/${ts}`, { results: collectResults().map(r => ({ name: r.name, score: r.score, done: r.done || 0, fails: r.fails || 0, surv: r.surv || 0 })), archivedAt: DB.now() });
+    await DB.set(`rooms/${H.code}/archives/${ts}`, { results: collectResults().map(r => ({ name: r.name, place: r.place, pts: r.pts, score: r.score, done: r.done || 0, fails: r.fails || 0, surv: r.surv || 0 })), archivedAt: DB.now() });
     const reset = {};
     TEAM_PALETTE.forEach((tp, i) => { reset[i] = { name: (H.teams[i] && H.teams[i].name) || tp.def, enabled: H.teams[i] ? H.teams[i].enabled !== false : true, status: 'lobby', mood: 100, done: 0, fails: 0 }; });
     H.G = { teams: {} }; H.paused = false; H.pausedAt = 0; H.summaryAuto = false; H.meta.phase = 'lobby'; H.meta.locked = false;
@@ -3814,6 +3893,7 @@ async function joinStep2() {
     if (!meta) { toast('Nincs ilyen szoba.'); return; }
     const pl = players || {};
     if (meta.locked && !pl[DB.uid]) { toast('A belépés le van zárva – kérd meg a házigazdát.'); return; }
+    applyTeamColors(teams);
     const cnt = TEAM_PALETTE.map((_, i) => Object.values(pl).filter(p => p && +p.team === i).length);
     const active = TEAM_PALETTE.map((tp, i) => ({ i, tp, tm: (teams && teams[i]) || {} })).filter(x => x.tm.enabled !== false);
     if (!active.length) { toast('Egyetlen csapat sincs engedélyezve a házigazdánál!'); return; }
@@ -3868,7 +3948,9 @@ function attachTeamSub() {
   if (!P) return;
   if (P.teamUnsub) P.teamUnsub();
   P.mode = P.mode === 'game' ? 'game' : P.mode;
-  P.teamUnsub = DB.on(`rooms/${P.code}/teams/${P.team}`, t => { if (!P) return; P.tm = t || {}; onPTeam(); });
+  P.teamUnsub = DB.on(`rooms/${P.code}/teams/${P.team}`, t => { if (!P) return; P.tm = t || {}; if (goodColor(P.tm.color)) COLOR_OV[P.team] = P.tm.color; else delete COLOR_OV[P.team]; onPTeam(); });
+  if (P.histUnsub) P.histUnsub();
+  P.histUnsub = DB.on(`rooms/${P.code}/hist/${P.team}`, v => { if (!P) return; P.hist = v || {}; if (P.mode === 'end') buildPlayerEnd(); });
 }
 function stopGameSubs() {
   if (!P) return;
@@ -3918,7 +4000,7 @@ function buildPlayerLobby() {
   <div class="center" style="--tc:${tp.c}">
     <div class="kicker">Készen állsz, ${esc(P.name)}?</div>
     <h1 style="color:var(--tc);margin-bottom:12px">${esc((P.tm && P.tm.name) || tp.def)}</h1>
-    <p class="lead">A bemutató bevétele a tét. Minden kibírt másodperc 1 pont, azonos időnél a kevesebb hiba dönt. Figyeld a kivetítőt, tartsd ébren a telefont, és kiabáljatok egymásnak!</p>
+    <p class="lead">A Főigazgatóság veletek van, a Rendkívüli Költségvetési Bizottság ellenetek. A helyezést a kibírt másodpercek döntik el, döntetlennél a pontosság. Figyeld a kivetítőt, tartsd ébren a telefont, és kiabáljatok egymásnak!</p>
     ${MOTION.needs && !MOTION.ok ? '<div class="stack"><button class="btn ghost" id="bmotion"> Rázás-érzékelő engedélyezése</button></div>' : ''}
   </div>`;
   const bm = $('#bmotion'); if (bm) bm.addEventListener('click', () => { requestMotion(); bm.remove(); });
@@ -3928,21 +4010,24 @@ function buildPlayerSitout() {
 }
 function buildPlayerEnd() {
   const tm = P.tm || {}, tp = TEAM_PALETTE[P.team] || TEAM_PALETTE[0];
+  const big = tm.place ? `${esc(tm.place)}. hely` : `${esc(tm.surv || 0)} mp`;
+  const sub = tm.place ? `${esc(tm.pts || 0)} DreamTeam-pont` : 'az eredmény hamarosan frissül';
   app.innerHTML = `
   <div class="drape"></div>
   <div class="center" style="--tc:${tp.c}">
     <h1>${tm.full ? ' Sikeres próbafolyamat!' : ' A bemutató elmarad.'}</h1>
-    <div style="font-family:Georgia,serif;font-size:5rem;color:var(--gold);margin:14px 0">${esc(tm.score || 0)}</div>
-    <div class="kicker">pont · 1 pont / teljesített másodperc</div>
+    <div style="font-family:Georgia,serif;font-size:4.4rem;color:var(--gold);margin:14px 0">${big}</div>
+    <div class="kicker">${sub}</div>
     <p class="lead" style="margin-top:20px"><em>„${esc(tm.review || '')}”</em></p>
-    <p style="color:var(--mut)">Teljesített idő: ${fmt((+tm.surv || 0) * 1000)} · Hiba: ${esc(tm.fails || 0)}${CFG.errPenalty ? ' (−' + esc((tm.fails || 0) * CFG.errPenalty) + ' pont)' : ''} · Végrehajtott: ${esc(tm.done || 0)}<br>Azonos időnél a kevesebb hiba dönt. Figyeld a rangsort a kivetítőn!</p>
+    <p style="color:var(--mut)">Kibírt idő: ${fmt((+tm.surv || 0) * 1000)} · Hiba: ${esc(tm.fails || 0)} · Végrehajtott: ${esc(tm.done || 0)} · Pontosság: ${accPct(tm)}%<br>A helyezést a kibírt másodpercek döntik el, döntetlennél a pontosság. Figyeld a rangsort a kivetítőn!</p>
+    ${histHTML(P.hist)}
   </div>`;
 }
 
 /* ---- játék-képernyő ---- */
 function buildPlayerGame() {
   stopGameSubs();
-  P.vals = {}; P.touched = {}; P.keypads = {}; P.seen = new Set(); P.lastMood = null; P.ctrlSig = '';
+  P.vals = {}; P.touched = {}; P.keypads = {}; P.seen = new Set(); P.lastMood = null; P.ctrlSig = ''; P.fxSeen = false;
   const R = ROLES[+(P.assign && P.assign.r)] || ROLES[0];
   const tp = TEAM_PALETTE[P.team] || TEAM_PALETTE[0];
   app.innerHTML = `
@@ -3963,7 +4048,9 @@ function buildPlayerGame() {
   P.gsubs = [
     DB.on(`rooms/${P.code}/instr/${P.team}`, v => { if (!P) return; P.instr = v || {}; renderPlayerInstructions(); }),
     DB.on(`rooms/${P.code}/teams/${P.team}/state`, v => { if (!P) return; syncState(v || {}); }),
-    DB.on(`rooms/${P.code}/fx/${P.pid}`, v => { if (!P) return; P.fx = v || {}; })
+    DB.on(`rooms/${P.code}/fx/${P.pid}`, v => { if (!P) return; const o = v || {}, first = !P.fxSeen; P.fxSeen = true;
+      if (!first && !(P.meta && P.meta.paused)) { if (o.okAt && o.okAt !== P.lastOk) { Sound.ok(); vib(18); } if (o.badAt && o.badAt !== P.lastBad) { Sound.bad(); vib([50, 40, 50]); } }
+      if (o.okAt) P.lastOk = o.okAt; if (o.badAt) P.lastBad = o.badAt; P.fx = o; })
   ];
   P.timer = setInterval(playerFrame, 150);
 }
@@ -3988,6 +4075,10 @@ function controlHTML(c) {
   let body = '';
   if (c.t === 'rocker') {
     body = `<div class="rocker-box" id="rk_${id}"><div class="rocker-plate"><div class="rocker-switch" id="rocker_${id}"><div class="rocker-top">${c.pw ? PWR_SVG : 'KI'}</div><div class="rocker-bot">${c.pw ? PWR_SVG : 'BE'}</div></div></div></div>`;
+  } else if (c.t === 'toggle') {
+    body = `<div class="tg-box" id="rk_${id}"><div class="tg-lab on">BE</div><div class="tg-ring"><div class="tg-stick" id="rocker_${id}"></div></div><div class="tg-lab off">KI</div></div>`;
+  } else if (c.t === 'gear') {
+    body = `<div class="gr-box" id="grh_${id}"><div class="gr-gate" id="grg_${id}"><div class="gr-slot"></div>${['R', '1', '2', '3', '4'].map((l, i) => `<span class="gr-n" id="grn_${id}_${i + 1}" style="top:${9 + i * 20.5}%">${l}</span>`).join('')}<div class="gr-knob" id="grk_${id}"></div></div></div>`;
   } else if (c.t === 'lever') {
     body = `<div class="lever-box" id="lvb_${id}"><div class="lever-track down" id="lever_${id}"><div class="lever-slot"></div><div class="lever-handle"></div></div></div>`;
   } else if (c.t === 'slide') {
@@ -4035,7 +4126,8 @@ function renderControls() {
 function setVal(c, v) { P.vals[c.id] = v; P.touched[c.id] = Date.now(); applyVal(c); }
 function applyVal(c) {
   const v = P.vals[c.id], id = c.id;
-  if (c.t === 'rocker') { const el = $(`#rocker_${id}`); if (el) el.classList.toggle('on', !!v); }
+  if (c.t === 'rocker' || c.t === 'toggle') { const el = $(`#rocker_${id}`); if (el) el.classList.toggle('on', !!v); }
+  else if (c.t === 'gear') { const k = $(`#grk_${id}`); const n = clamp(+v || 1, 1, 5); if (k) k.style.top = (9 + (n - 1) * 20.5) + '%'; [1, 2, 3, 4, 5].forEach(i => { const e = $(`#grn_${id}_${i}`); if (e) e.classList.toggle('act', i === n); }); }
   else if (c.t === 'lever') { const el = $(`#lever_${id}`); if (el) { el.classList.toggle('up', !!v); el.classList.toggle('down', !v); } }
   else if (c.t === 'slide') { const el = $(`#slt_${id}`); if (el) el.classList.toggle('on', !!v); const l = $(`#sll_${id}`); if (l) { l.children[0].classList.toggle('act', !v); l.children[1].classList.toggle('act', !!v); } }
   else if (c.t === 'key') { const el = $(`#key_${id}`); if (el) el.classList.toggle('turned', !!v); const st = $(`#keyst_${id}`); if (st) st.textContent = v ? 'NYITVA' : 'ZÁRVA'; }
@@ -4068,7 +4160,7 @@ function bindSwipe(el, c, snd) {
   el.addEventListener('pointerup', e => {
     if (d === null) return; const dy = e.clientY - d; d = null;
     const cur = !!P.vals[c.id], nx = Math.abs(dy) < 12 ? !cur : dy < 0;
-    if (nx === cur) return; setVal(c, nx); snd(); vib(10); sendAct(c.id, nx);
+    if (nx === cur) return; setVal(c, nx); snd(); vib(c.t === 'lever' ? [24, 36, 12] : [10, 26, 6]); sendAct(c.id, nx);
   });
   el.addEventListener('pointercancel', () => { d = null; });
 }
@@ -4102,12 +4194,12 @@ function openOverlay(c) {
 
 function bindControl(c) {
   const id = c.id;
-  if (c.t === 'rocker') {
-    bindSwipe($(`#rk_${id}`), c, () => Sound.switchClick());
+  if (c.t === 'rocker' || c.t === 'toggle') {
+    bindSwipe($(`#rk_${id}`), c, () => (c.t === 'toggle' ? Sound.toggleClick() : Sound.switchClick()));
   } else if (c.t === 'lever') {
     bindSwipe($(`#lvb_${id}`), c, () => Sound.leverClunk());
   } else if (c.t === 'key') {
-    $(`#keyb_${id}`).addEventListener('click', () => { const nx = !P.vals[id]; setVal(c, nx); Sound.keyTurn(); vib(10); sendAct(id, nx); });
+    $(`#keyb_${id}`).addEventListener('click', () => { const nx = !P.vals[id]; setVal(c, nx); Sound.keyTurn(); vib([14, 40, 10]); sendAct(id, nx); });
   } else if (c.t === 'slide') {
     const tr = $(`#slt_${id}`), th = $(`#slth_${id}`); let d = null;
     const maxX = () => tr.clientWidth - th.offsetWidth - 4;
@@ -4119,7 +4211,7 @@ function bindControl(c) {
     const end = e => {
       if (!d) return; const x = d; d = null; th.classList.remove('drag'); th.style.left = '';
       const nx = x.moved ? ((x.start ? maxX() : 0) + (e.clientX - x.x)) > maxX() / 2 : !x.start;
-      if (nx !== x.start) { setVal(c, nx); Sound.switchClick(); vib(12); sendAct(id, nx); }
+      if (nx !== x.start) { setVal(c, nx); Sound.switchClick(); vib([12, 30, 8]); sendAct(id, nx); }
     };
     tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
   } else if (c.t === 'pot') {
@@ -4149,13 +4241,21 @@ function bindControl(c) {
     hit.addEventListener('pointermove', e => { if (dragging) pos(e.clientX); });
     const end = () => { if (!dragging) return; dragging = false; if (+P.vals[id] !== start) sendAct(id, +P.vals[id]); };
     hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
+  } else if (c.t === 'gear') {
+    // sebváltó: az ujj követi a gombot, fokozatonként bekattan (hang + rezgés), az érték felemeléskor megy el
+    const hit = $(`#grh_${id}`), gate = $(`#grg_${id}`); let dragging = false, start = 1;
+    const pos = y => { const r = gate.getBoundingClientRect(); const pct = clamp((y - r.top - r.height * 0.09) / Math.max(1, r.height * 0.82), 0, 1); const v = clamp(Math.round(pct * 4) + 1, 1, 5); if (v !== (+P.vals[id] || 1)) { setVal(c, v); Sound.gearClick(); vib(14); } };
+    hit.addEventListener('pointerdown', e => { try { hit.setPointerCapture(e.pointerId); } catch (_) {} dragging = true; start = +P.vals[id] || 1; pos(e.clientY); });
+    hit.addEventListener('pointermove', e => { if (dragging) pos(e.clientY); });
+    const end = () => { if (!dragging) return; dragging = false; if ((+P.vals[id] || 1) !== start) sendAct(id, +P.vals[id]); };
+    hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
   } else if (c.t === 'rope') {
     const hit = $(`#rph_${id}`), kn = $(`#rpk_${id}`); let d = null, dy = 0, travel = 60;
     hit.addEventListener('pointerdown', e => { try { hit.setPointerCapture(e.pointerId); } catch (_) {} d = e.clientY; dy = 0; kn.style.transition = 'none'; travel = Math.max(30, hit.clientHeight - kn.offsetHeight - hit.clientHeight * 0.08); });
     hit.addEventListener('pointermove', e => { if (d === null) return; dy = clamp(e.clientY - d, 0, travel); kn.style.transform = `translateY(${dy}px)`; });
     const end = () => {
       if (d === null) return; d = null; kn.style.transition = 'transform .25s'; kn.style.transform = '';
-      if (dy >= travel * 0.7) { Sound.leverClunk(); vib(35); sendAct(id, 'pull'); }
+      if (dy >= travel * 0.7) { Sound.leverClunk(); vib([30, 40, 20]); sendAct(id, 'pull'); }
     };
     hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
   } else if (c.t === 'hold') {
@@ -4165,7 +4265,7 @@ function bindControl(c) {
       e.preventDefault(); reset(); t0 = Date.now();
       ht = setInterval(() => {
         const p = (Date.now() - t0) / 3000; bar.style.strokeDashoffset = Math.max(0, 251 - p * 251);
-        if (p >= 1) { reset(); Sound.ok(); vib(40); sendAct(id, 'hold'); }
+        if (p >= 1) { reset(); Sound.keyTurn(); vib([20, 40, 30]); sendAct(id, 'hold'); }
       }, 50);
       P.intervals.add(ht);
     });
@@ -4190,7 +4290,7 @@ function bindControl(c) {
   } else if (c.t === 'shake') {
     $(`#shk_${id}`).addEventListener('click', () => sendAct(id, 'shake'));
   } else {
-    $(`#pb_${id}`).addEventListener('click', () => { Sound.switchClick(); sendAct(id, 1); });
+    $(`#pb_${id}`).addEventListener('click', () => { Sound.btnClick(); vib(14); sendAct(id, 1); });
   }
 }
 
@@ -4248,6 +4348,8 @@ function playerFrame() {
   $('#ppause').style.display = paused ? 'flex' : 'none';
   $('#pdark').classList.toggle('on', (fx.blackoutUntil || 0) > real);
   $('#pg').classList.toggle('flip', (fx.flipUntil || 0) > real);
+  $('#pg').classList.toggle('mirror', (fx.mirrorUntil || 0) > real);
+  $('#pg').classList.toggle('flicker', (fx.flickerUntil || 0) > real);
   // átrendezés: ugyanazok a vezérlők, csak máshol (a kiosztott "layout" szám határozza meg a sorrendet)
   const seed = fx.layout || 0, shaking = real - (fx.layoutAt || 0) < 2500;
   const ord = P.controls.map((c, i) => ({ c, o: layoutOrder(seed, c.id, i) })).sort((a, b) => a.o - b.o);
@@ -4257,6 +4359,7 @@ function playerFrame() {
     el.classList.toggle('scr', shaking);
     el.classList.toggle('wide2', P.controls.length % 2 === 1 && pos === ord.length - 1);
     el.classList.toggle('frozen', ((fx.freeze || {})[x.c.id] || 0) > real);
+    el.classList.toggle('spark', fx.sparkCtl === x.c.id && (fx.sparkUntil || 0) > real);
   });
   if (paused || (fx.blackoutUntil || 0) > real) closeOverlay();
   document.querySelectorAll('.ic').forEach(el => {
